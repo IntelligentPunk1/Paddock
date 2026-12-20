@@ -7,9 +7,11 @@ public class PaddockManagerTests : IDisposable
 {
     private readonly List<string> _tempFiles = new();
 
-    private PaddockManager CreateManager()
+    private PaddockManager CreateManager() => CreateManager(out _);
+
+    private PaddockManager CreateManager(out string tempPath)
     {
-        var tempPath = Path.Combine(Path.GetTempPath(), $"paddock_test_{Guid.NewGuid():N}.json");
+        tempPath = Path.Combine(Path.GetTempPath(), $"paddock_test_{Guid.NewGuid():N}.json");
         _tempFiles.Add(tempPath);
         var settings = new SettingsService(tempPath);
         return new PaddockManager(settings);
@@ -276,5 +278,63 @@ public class PaddockManagerTests : IDisposable
             Assert.Equal(i / 4, paddock.Icons[i].GridPosition.Row);
             Assert.Equal(i % 4, paddock.Icons[i].GridPosition.Col);
         }
+    }
+
+    [Fact]
+    public void ReorderPaddockIcons_MovesSelectionAndPersistsOrder()
+    {
+        var manager = CreateManager(out var settingsPath);
+        var paddock = manager.CreatePaddock("Test", 0, 0, 300, 250);
+        foreach (var path in new[] { "c.lnk", "a.lnk", "b.lnk", "d.lnk" })
+            manager.AddIconToPaddock(paddock.Id, path);
+
+        Assert.Equal(SortField.Manual, paddock.SortBy);
+        Assert.Equal(new[] { "c.lnk", "a.lnk", "b.lnk", "d.lnk" },
+            PaddockManager.GetSortedIcons(paddock).Select(icon => icon.DesktopPath));
+
+        Assert.True(manager.ReorderPaddockIcons(paddock.Id, ["B.lnk", "c.lnk"], "d.lnk", after: true));
+        manager.AddIconToPaddock(paddock.Id, "e.lnk");
+
+        var saved = new PaddockManager(new SettingsService(settingsPath)).GetPaddock(paddock.Id)!;
+        Assert.Equal(SortField.Manual, saved.SortBy);
+        Assert.Equal(new[] { "a.lnk", "d.lnk", "c.lnk", "b.lnk", "e.lnk" },
+            PaddockManager.GetSortedIcons(saved).Select(icon => icon.DesktopPath));
+        Assert.Equal(1, saved.Icons[4].GridPosition.Row);
+        Assert.Equal(0, saved.Icons[4].GridPosition.Col);
+    }
+
+    [Fact]
+    public void ReorderPaddockIcons_StartsFromTheDisplayedOrderInExistingGroups()
+    {
+        var manager = CreateManager();
+        var paddock = manager.CreatePaddock("Test", 0, 0, 300, 250);
+        foreach (var path in new[] { "b.lnk", "c.lnk", "a.lnk" })
+            manager.AddIconToPaddock(paddock.Id, path);
+
+        // Saved groups can have a sort mode and a different stored order.
+        paddock.SortBy = SortField.Name;
+        Assert.False(manager.ReorderPaddockIcons(paddock.Id, ["b.lnk"], "b.lnk", after: true));
+        Assert.False(manager.ReorderPaddockIcons(paddock.Id, ["b.lnk"], "missing.lnk", after: true));
+        Assert.Equal(SortField.Name, paddock.SortBy);
+
+        Assert.True(manager.ReorderPaddockIcons(paddock.Id, ["c.lnk"], "a.lnk", after: false));
+        Assert.Equal(SortField.Manual, paddock.SortBy);
+        Assert.Equal(new[] { "c.lnk", "a.lnk", "b.lnk" }, paddock.Icons.Select(icon => icon.DesktopPath));
+    }
+
+    [Fact]
+    public void SortPaddockIcons_ChoosingManualKeepsTheDisplayedOrder()
+    {
+        var manager = CreateManager();
+        var paddock = manager.CreatePaddock("Test", 0, 0, 300, 250);
+        manager.AddIconToPaddock(paddock.Id, "a.lnk");
+        manager.AddIconToPaddock(paddock.Id, "z.lnk");
+        paddock.SortBy = SortField.Name;
+        paddock.SortAscending = false;
+
+        manager.SortPaddockIcons(paddock.Id, SortField.Manual, ascending: false);
+
+        Assert.Equal(new[] { "z.lnk", "a.lnk" },
+            PaddockManager.GetSortedIcons(paddock).Select(icon => icon.DesktopPath));
     }
 }

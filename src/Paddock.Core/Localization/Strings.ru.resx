@@ -51,6 +51,9 @@
   <data name="Ascending" xml:space="preserve">
     <value>По возрастанию</value>
   </data>
+  <data name="ManualOrder" xml:space="preserve">
+    <value>Ручной порядок</value>
+  </data>
   <data name="AutoOrganize" xml:space="preserve">
     <value>Автосортировка…</value>
   </data>

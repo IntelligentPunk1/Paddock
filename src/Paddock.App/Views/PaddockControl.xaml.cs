@@ -509,6 +509,22 @@ public partial class PaddockControl : UserControl
 
     private void Paddock_DragOver(object sender, DragEventArgs e)
     {
+        if (ReadLocalDrag(e.Data) is not null)
+        {
+            var target = GetReorderTarget(e.GetPosition(ReorderOverlay));
+            ReorderMarker.Visibility = target is null ? Visibility.Collapsed : Visibility.Visible;
+            if (target is { } slot)
+            {
+                Canvas.SetLeft(ReorderMarker, slot.Marker.X - ReorderMarker.Width / 2);
+                Canvas.SetTop(ReorderMarker, slot.Marker.Y);
+                ReorderMarker.Height = slot.Marker.Height;
+            }
+
+            e.Effects = target is null ? DragDropEffects.None : e.AllowedEffects & DragDropEffects.Copy;
+            e.Handled = true;
+            return;
+        }
+
         e.Effects = CanAccept(e) ? DragDropEffects.Move : DragDropEffects.None;
         e.Handled = true;
     }
@@ -527,6 +543,7 @@ public partial class PaddockControl : UserControl
     private void Paddock_DragLeave(object sender, DragEventArgs e)
     {
         _dragOver = false;
+        ReorderMarker.Visibility = Visibility.Collapsed;
         DropHighlight.Visibility = Visibility.Collapsed;
         UpdateEngagement();
     }
@@ -562,11 +579,61 @@ public partial class PaddockControl : UserControl
         => e.Data.GetDataPresent(typeof(IconDragData))
            || e.Data.GetDataPresent(DataFormats.FileDrop);
 
+    private IconDragData? ReadLocalDrag(IDataObject data)
+        => data.GetDataPresent(typeof(IconDragData))
+            && data.GetData(typeof(IconDragData)) is IconDragData icons
+            && icons.SourcePaddockId == ViewModel.Id ? icons : null;
+
+    private (string AnchorPath, bool After, Rect Marker)? GetReorderTarget(Point cursor)
+    {
+        var viewport = IconScroller.TransformToVisual(ReorderOverlay)
+            .TransformBounds(new Rect(IconScroller.RenderSize));
+        if (!IconScroller.IsVisible || !viewport.Contains(cursor))
+            return null;
+
+        (string AnchorPath, bool After, Rect Marker)? target = null;
+        for (var i = 0; i < IconList.Items.Count; i++)
+        {
+            if (IconList.ItemContainerGenerator.ContainerFromIndex(i) is not FrameworkElement cell
+                || IconList.Items[i] is not IconViewModel icon)
+                continue;
+
+            var bounds = cell.TransformToVisual(ReorderOverlay).TransformBounds(new Rect(cell.RenderSize));
+            if (bounds.Bottom <= viewport.Top || bounds.Top >= viewport.Bottom)
+                continue;
+
+            // Stay at the end of this row if the pointer is in its empty space.
+            if (target is not null && cursor.Y < bounds.Top)
+                return target;
+
+            var after = cursor.Y >= bounds.Bottom
+                || (cursor.Y >= bounds.Top && cursor.X >= bounds.Left + bounds.Width / 2);
+            var top = Math.Max(bounds.Top + 3, viewport.Top);
+            var bottom = Math.Min(bounds.Bottom - 3, viewport.Bottom);
+            var marker = new Rect(after ? bounds.Right : bounds.Left, top, 0, Math.Max(0, bottom - top));
+            target = (icon.FullPath, after, marker);
+            if (!after || (cursor.Y < bounds.Bottom && cursor.X < bounds.Right))
+                return target;
+        }
+
+        return target;
+    }
+
     private void Paddock_Drop(object sender, DragEventArgs e)
     {
         _dragOver = false;
+        ReorderMarker.Visibility = Visibility.Collapsed;
         DropHighlight.Visibility = Visibility.Collapsed;
         UpdateEngagement();
+
+        if (ReadLocalDrag(e.Data) is { } icons)
+        {
+            e.Effects = DragDropEffects.None;
+            e.Handled = true;
+            if (GetReorderTarget(e.GetPosition(ReorderOverlay)) is { } target)
+                ViewModel.ReorderIcons(icons, target.AnchorPath, target.After);
+            return;
+        }
 
         // Read the drop now, act on it once the drag has finished. The drag
         // source (Explorer, for a desktop icon) is blocked until this handler
@@ -911,6 +978,8 @@ public partial class PaddockControl : UserControl
         ViewModel.AddIcons(items);
         CurrentApp.DesktopIconService.NotifyShellOfDesktopChange();
     }
+
+    private void Sort_Manual(object sender, RoutedEventArgs e) => ViewModel.SortBy = SortField.Manual;
 
     private void Sort_Name(object sender, RoutedEventArgs e) => ViewModel.SortBy = SortField.Name;
 

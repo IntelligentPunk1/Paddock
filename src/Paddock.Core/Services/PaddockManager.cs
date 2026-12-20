@@ -524,12 +524,49 @@ public class PaddockManager
         if (paddock is null)
             return;
 
+        if (sortBy == SortField.Manual)
+            paddock.Icons = GetSortedIcons(paddock);
+
         paddock.SortBy = sortBy;
         paddock.SortAscending = ascending;
+        if (sortBy != SortField.Manual)
+            paddock.Icons = GetSortedIcons(paddock);
 
-        paddock.Icons = GetSortedIcons(paddock);
         ReassignGridPositions(paddock);
         SaveLayout();
+    }
+
+    /// <summary>
+    /// Moves items as a block to a gap in the displayed order, without moving their files.
+    /// </summary>
+    public bool ReorderPaddockIcons(string paddockId, IEnumerable<string> paths, string anchorPath, bool after)
+    {
+        var paddock = GetPaddock(paddockId);
+        if (paddock is null)
+            return false;
+
+        var ordered = GetSortedIcons(paddock);
+        var anchorIndex = ordered.FindIndex(icon => string.Equals(icon.DesktopPath, anchorPath, StringComparison.OrdinalIgnoreCase));
+        if (anchorIndex < 0)
+            return false;
+
+        var insertionIndex = after ? anchorIndex + 1 : anchorIndex;
+        var selectedPaths = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
+        var moved = ordered.Where(icon => selectedPaths.Contains(icon.DesktopPath)).ToList();
+        if (moved.Count == 0 || moved.Count == ordered.Count)
+            return false;
+
+        var newIndex = ordered.Take(insertionIndex).Count(icon => !selectedPaths.Contains(icon.DesktopPath));
+        var remaining = ordered.Where(icon => !selectedPaths.Contains(icon.DesktopPath)).ToList();
+        remaining.InsertRange(newIndex, moved);
+        if (ordered.SequenceEqual(remaining))
+            return false;
+
+        paddock.Icons = remaining;
+        paddock.SortBy = SortField.Manual;
+        ReassignGridPositions(paddock);
+        SaveLayout();
+        return true;
     }
 
     /// <summary>

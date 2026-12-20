@@ -14,7 +14,7 @@ public class PaddockModel
     public bool Locked { get; set; }
     public bool IsRolledUp { get; set; }
     public bool ExcludeFromQuickHide { get; set; }
-    public SortField SortBy { get; set; } = SortField.Name;
+    public SortField SortBy { get; set; } = SortField.Manual;
     public bool SortAscending { get; set; } = true;
 }
 
@@ -33,5 +33,6 @@ public enum SortField
     Name,
     DateModified,
     FileType,
-    FileSize
+    FileSize,
+    Manual
 }

@@ -272,12 +272,7 @@ public class PaddockViewModel : INotifyPropertyChanged
         set
         {
             _manager.SortPaddockIcons(_model.Id, value, _model.SortAscending);
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(IsSortedByName));
-            OnPropertyChanged(nameof(IsSortedByDate));
-            OnPropertyChanged(nameof(IsSortedByType));
-            OnPropertyChanged(nameof(IsSortedBySize));
-            RefreshIcons();
+            RefreshSort();
         }
     }
 
@@ -293,10 +288,24 @@ public class PaddockViewModel : INotifyPropertyChanged
     }
 
     // Menu checkmarks for the current sort.
+    public bool IsManualOrder => _model.SortBy == SortField.Manual;
+    public bool IsSortDirectionEnabled => !IsManualOrder;
     public bool IsSortedByName => _model.SortBy == SortField.Name;
     public bool IsSortedByDate => _model.SortBy == SortField.DateModified;
     public bool IsSortedByType => _model.SortBy == SortField.FileType;
     public bool IsSortedBySize => _model.SortBy == SortField.FileSize;
+
+    private void RefreshSort()
+    {
+        OnPropertyChanged(nameof(SortBy));
+        OnPropertyChanged(nameof(IsManualOrder));
+        OnPropertyChanged(nameof(IsSortDirectionEnabled));
+        OnPropertyChanged(nameof(IsSortedByName));
+        OnPropertyChanged(nameof(IsSortedByDate));
+        OnPropertyChanged(nameof(IsSortedByType));
+        OnPropertyChanged(nameof(IsSortedBySize));
+        RefreshIcons();
+    }
 
     // --- Appearance ---
 
@@ -813,6 +822,12 @@ public class PaddockViewModel : INotifyPropertyChanged
             return new DropRequest(null, files);
 
         return null;
+    }
+
+    public void ReorderIcons(IconDragData icons, string anchorPath, bool after)
+    {
+        if (_manager.ReorderPaddockIcons(Id, icons.DesktopPaths, anchorPath, after))
+            RefreshSort();
     }
 
     /// <summary>

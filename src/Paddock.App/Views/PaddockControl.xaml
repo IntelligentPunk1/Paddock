@@ -78,6 +78,9 @@
             <MenuItem Header="{loc:Text Appearance2}" Click="ContextMenu_Appearance" />
             <Separator />
             <MenuItem Header="{loc:Text SortBy}">
+                <MenuItem Header="{loc:Text ManualOrder}" IsCheckable="True"
+                          IsChecked="{Binding IsManualOrder, Mode=OneWay}"
+                          Click="Sort_Manual" />
                 <MenuItem Header="{loc:Text Name}" IsCheckable="True"
                           IsChecked="{Binding IsSortedByName, Mode=OneWay}"
                           Click="Sort_Name" />
@@ -92,6 +95,7 @@
                           Click="Sort_Size" />
                 <Separator />
                 <MenuItem Header="{loc:Text Ascending}" IsCheckable="True"
+                          IsEnabled="{Binding IsSortDirectionEnabled}"
                           IsChecked="{Binding SortAscending, Mode=OneWay}"
                           Click="Sort_ToggleDirection" />
             </MenuItem>
@@ -220,6 +224,11 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
+            <Canvas x:Name="ReorderOverlay" IsHitTestVisible="False" ClipToBounds="True">
+                <Border x:Name="ReorderMarker" Width="3" CornerRadius="1"
+                        Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
+                        Visibility="Collapsed" />
+            </Canvas>
 
             <!-- Empty-state hint, so a new paddock explains itself -->
             <TextBlock Text="{loc:Text DragDesktopIconsHereOrRightClick}"
