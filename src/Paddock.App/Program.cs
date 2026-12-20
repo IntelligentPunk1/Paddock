@@ -1,3 +1,6 @@
+using System.IO;
+using Paddock.Core.Localization;
+using Paddock.Core.Models;
 using Paddock.Core.Services;
 using Paddock.Shell;
 
@@ -22,7 +25,10 @@ public static class Program
     public static int Main(string[] args)
     {
         if (args.Length > 0 && args[0] == CrashWatchdog.Switch)
+        {
+            InitializeHelperLanguage();
             return CrashWatchdog.Run(args);
+        }
 
         // Paddock relaunched itself elevated to take shortcuts off the
         // all-users desktop; this copy does its one job and leaves.
@@ -30,11 +36,27 @@ public static class Program
             return SharedDesktopRemover.RunHelper(args[1]);
 
         if (args.Contains(RestoreAllSwitch, StringComparer.OrdinalIgnoreCase))
+        {
+            InitializeHelperLanguage();
             return RestoreAll(quiet: args.Contains(QuietSwitch, StringComparer.OrdinalIgnoreCase));
+        }
 
         var app = new App();
         app.InitializeComponent();
         return app.Run();
+    }
+
+    // The standalone helpers must work even if the settings file is missing
+    // or damaged. Leave it alone and use the Windows language in that case.
+    private static void InitializeHelperLanguage()
+    {
+        try
+        {
+            var settings = SettingsService.FromJson<AppSettings>(File.ReadAllText(AppPaths.SettingsFile));
+            UiText.Initialize(settings?.Language);
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
     }
 
     /// <summary>
@@ -61,7 +83,7 @@ public static class Program
             if (!quiet)
             {
                 System.Windows.MessageBox.Show(
-                    $"Paddock could not put the icons back: {ex.Message}\n\nThey are safe in the hidden folder Desktop\\.Paddock.",
+                    UiText.Format("PaddockCouldNotPutTheIconsBack", ex.Message),
                     "Paddock", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
             }
 
@@ -71,7 +93,7 @@ public static class Program
         if (!quiet)
         {
             System.Windows.MessageBox.Show(
-                restored == 0 ? "There was nothing to put back." : $"Moved {restored} item(s) back to the desktop.",
+                restored == 0 ? UiText.Get("ThereWasNothingToPutBack") : UiText.Format("Moved0ItemSBackToThe", restored),
                 "Paddock", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
         }
 

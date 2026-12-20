@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using Paddock.App.Helpers;
 
@@ -52,18 +53,18 @@ public partial class MessageDialog : Window
     public static bool Confirm(
         string headline,
         string detail = "",
-        string confirm = "OK",
-        string cancel = "Cancel",
+        string? confirm = null,
+        string? cancel = null,
         Window? owner = null)
     {
-        var dialog = new MessageDialog(headline, detail, confirm, cancel, owner);
+        var dialog = new MessageDialog(headline, detail, confirm ?? UiText.Get("OK"), cancel ?? UiText.Get("Cancel"), owner);
         dialog.ShowDialog();
         return dialog._confirmed;
     }
 
     /// <summary>Tells the user something and waits for them to dismiss it.</summary>
     public static void Inform(string headline, string detail = "", Window? owner = null)
-        => new MessageDialog(headline, detail, "OK", cancel: null, owner).ShowDialog();
+        => new MessageDialog(headline, detail, UiText.Get("OK"), cancel: null, owner).ShowDialog();
 
     private void Confirm_Click(object sender, RoutedEventArgs e)
     {

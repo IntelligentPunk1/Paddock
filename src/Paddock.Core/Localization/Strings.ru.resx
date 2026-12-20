@@ -1,0 +1,867 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ARRANGING" xml:space="preserve">
+    <value>РАСПОЛОЖЕНИЕ</value>
+  </data>
+  <data name="AddRule" xml:space="preserve">
+    <value>Добавить правило ▾</value>
+  </data>
+  <data name="AllItems" xml:space="preserve">
+    <value>Все элементы</value>
+  </data>
+  <data name="Always" xml:space="preserve">
+    <value>Всегда</value>
+  </data>
+  <data name="Amber" xml:space="preserve">
+    <value>Янтарный</value>
+  </data>
+  <data name="AndDesktopIcons" xml:space="preserve">
+    <value> и значки рабочего стола</value>
+  </data>
+  <data name="AndRestoreAllIconsToDesktopPuts" xml:space="preserve">
+    <value>Команда «Вернуть все значки на рабочий стол…» возвращает их на прежнее место.</value>
+  </data>
+  <data name="AnyOtherFile" xml:space="preserve">
+    <value>Другие файлы</value>
+  </data>
+  <data name="AnythingElse" xml:space="preserve">
+    <value>Всё остальное</value>
+  </data>
+  <data name="AnythingFromDownloadsDownloads" xml:space="preserve">
+    <value>Из папки «Загрузки» → Загрузки</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="Appearance2" xml:space="preserve">
+    <value>Оформление…</value>
+  </data>
+  <data name="ApplyTheRulesToWhatIsOn" xml:space="preserve">
+    <value>Применить правила к элементам, которые уже на рабочем столе</value>
+  </data>
+  <data name="Archives" xml:space="preserve">
+    <value>Архивы</value>
+  </data>
+  <data name="Ascending" xml:space="preserve">
+    <value>По возрастанию</value>
+  </data>
+  <data name="AutoOrganize" xml:space="preserve">
+    <value>Автосортировка…</value>
+  </data>
+  <data name="AutoOrganize2" xml:space="preserve">
+    <value>Автосортировка</value>
+  </data>
+  <data name="BACKGROUND" xml:space="preserve">
+    <value>ФОН</value>
+  </data>
+  <data name="BackToTheStandardLook" xml:space="preserve">
+    <value>Вернуть стандартное оформление</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Синий</value>
+  </data>
+  <data name="BrowsersAndTheWeb" xml:space="preserve">
+    <value>Браузеры и интернет</value>
+  </data>
+  <data name="COLOR" xml:space="preserve">
+    <value>ЦВЕТ</value>
+  </data>
+  <data name="CameFromTheFolder" xml:space="preserve">
+    <value>Из указанной папки</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="ChangeKeyboardShortcut" xml:space="preserve">
+    <value>Изменить сочетание клавиш</value>
+  </data>
+  <data name="ChatAndCalls" xml:space="preserve">
+    <value>Чаты и звонки</value>
+  </data>
+  <data name="Choose" xml:space="preserve">
+    <value>Выбрать…</value>
+  </data>
+  <data name="ChooseAFolder" xml:space="preserve">
+    <value>Выберите папку.</value>
+  </data>
+  <data name="ChooseAPaddockForItToFill" xml:space="preserve">
+    <value>Выберите группу для этого правила.</value>
+  </data>
+  <data name="ClickThenPressTheShortcutYouWant" xml:space="preserve">
+    <value>Нажмите здесь, затем введите сочетание клавиш</value>
+  </data>
+  <data name="ClickToPickAColourArrowKeys" xml:space="preserve">
+    <value>Щелчок — выбрать цвет · стрелки — точное наведение · Esc — отмена</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="ClosePaddock" xml:space="preserve">
+    <value>Закрыть группу</value>
+  </data>
+  <data name="Compact" xml:space="preserve">
+    <value>Узкий</value>
+  </data>
+  <data name="Condition" xml:space="preserve">
+    <value>Условие</value>
+  </data>
+  <data name="CreatePaddockHere" xml:space="preserve">
+    <value>Создать группу здесь</value>
+  </data>
+  <data name="CreatesA0PaddockIfYouHave" xml:space="preserve">
+    <value>Создаст группу «{0}», если её ещё нет</value>
+  </data>
+  <data name="Creative" xml:space="preserve">
+    <value>Творчество</value>
+  </data>
+  <data name="CreativeAppShortcutsCreative" xml:space="preserve">
+    <value>Ярлыки творческих программ → Творчество</value>
+  </data>
+  <data name="CreativeWork" xml:space="preserve">
+    <value>Творчество</value>
+  </data>
+  <data name="CustomRule" xml:space="preserve">
+    <value>Своё правило</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="DateModified" xml:space="preserve">
+    <value>Дате изменения</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>Разработка</value>
+  </data>
+  <data name="DimsTheScreenSoYouCanDrag" xml:space="preserve">
+    <value>Затемняет экран, чтобы выделить область для новой группы</value>
+  </data>
+  <data name="DoItAgainToBringThemBack" xml:space="preserve">
+    <value>. Повторите действие, чтобы показать их снова.</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Документы</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="DoubleClickATitleToRollA" xml:space="preserve">
+    <value>Дважды щёлкните по заголовку, чтобы свернуть группу. В режиме наведения она разворачивается, пока на ней указатель.</value>
+  </data>
+  <data name="DoubleClickAnEmptySpotOnThe" xml:space="preserve">
+    <value>дважды щёлкните по пустому месту рабочего стола</value>
+  </data>
+  <data name="DoubleClickAnEmptySpotToHide" xml:space="preserve">
+    <value>Дважды щёлкните по пустому месту, чтобы скрыть группы. Повторите, чтобы показать их.</value>
+  </data>
+  <data name="DoubleClickDesktop" xml:space="preserve">
+    <value>Двойной щелчок по рабочему столу</value>
+  </data>
+  <data name="DoubleClickTheDesktop" xml:space="preserve">
+    <value>Двойной щелчок по рабочему столу</value>
+  </data>
+  <data name="DoubleClickingTheTitleDoesTheSame" xml:space="preserve">
+    <value>Также можно дважды щёлкнуть по заголовку</value>
+  </data>
+  <data name="DoubleClickingThisIconOrAnEmpty" xml:space="preserve">
+    <value>Также можно дважды щёлкнуть по этому значку или пустому месту рабочего стола</value>
+  </data>
+  <data name="DownloadedFromTheInternet" xml:space="preserve">
+    <value>Скачано из интернета</value>
+  </data>
+  <data name="Downloads" xml:space="preserve">
+    <value>Загрузки</value>
+  </data>
+  <data name="DragAPaddockByItsTitleAnd" xml:space="preserve">
+    <value>Перетаскивайте группу за заголовок и меняйте размер за любой край или угол. Удерживайте Alt для перемещения без привязки. Чтобы свернуть группу, дважды щёлкните по заголовку.</value>
+  </data>
+  <data name="DragDesktopIconsHereOrRightClick" xml:space="preserve">
+    <value>Перетащите значки сюда
+или откройте меню правой кнопкой</value>
+  </data>
+  <data name="DragIconsInAndOut" xml:space="preserve">
+    <value>Перемещайте значки</value>
+  </data>
+  <data name="DragToDrawANewPaddockEsc" xml:space="preserve">
+    <value>Выделите область для новой группы · Esc — отмена</value>
+  </data>
+  <data name="DrawANewPaddockOnTheDesktop" xml:space="preserve">
+    <value>Выделить область для новой группы на рабочем столе</value>
+  </data>
+  <data name="DrawAPaddock" xml:space="preserve">
+    <value>Создайте группу</value>
+  </data>
+  <data name="DrawAPaddock2" xml:space="preserve">
+    <value>Нарисовать группу</value>
+  </data>
+  <data name="DrawOnTheDesktop" xml:space="preserve">
+    <value>Рисовать группы на рабочем столе</value>
+  </data>
+  <data name="DropIconsFilesAndFoldersOnA" xml:space="preserve">
+    <value>Перетащите значки, файлы и папки в группу. Чтобы вернуть их на рабочий стол, перетащите их обратно. Открывайте их двойным щелчком или клавишей Enter. Для навигации используйте стрелки, для выбора нескольких элементов — Ctrl и Shift.</value>
+  </data>
+  <data name="EGIMGD" xml:space="preserve">
+    <value>Например, ^IMG_\d+</value>
+  </data>
+  <data name="EGPdfDocx" xml:space="preserve">
+    <value>Например, .pdf, .docx</value>
+  </data>
+  <data name="EGScreenshotScan" xml:space="preserve">
+    <value>Например, Скриншот*; Скан *</value>
+  </data>
+  <data name="EmptiesEveryPaddockThePaddocksStay" xml:space="preserve">
+    <value>Группы останутся пустыми</value>
+  </data>
+  <data name="EveryIconReturnsToTheDesktopYour" xml:space="preserve">
+    <value>Все значки вернутся на рабочий стол. Группы сохранятся пустыми.</value>
+  </data>
+  <data name="EveryPaddockIsEmptiedThePaddocksThemselves" xml:space="preserve">
+    <value>Группы останутся на своих местах и будут пустыми.</value>
+  </data>
+  <data name="EverythingElse" xml:space="preserve">
+    <value>Остальное</value>
+  </data>
+  <data name="EverythingElseInbox" xml:space="preserve">
+    <value>Всё остальное → Входящие</value>
+  </data>
+  <data name="EverythingPaddockDoesOnOnePage" xml:space="preserve">
+    <value>Основные возможности Paddock.</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Exit2" xml:space="preserve">
+    <value>Выйти и оставить значки в группах</value>
+  </data>
+  <data name="ExitPaddock" xml:space="preserve">
+    <value>Выход из Paddock</value>
+  </data>
+  <data name="ExitPaddock2" xml:space="preserve">
+    <value>Выйти из Paddock?</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>Развернуть</value>
+  </data>
+  <data name="FONT" xml:space="preserve">
+    <value>ШРИФТ</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>Размеру файла</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>Типу файла</value>
+  </data>
+  <data name="FileTypeIs" xml:space="preserve">
+    <value>Расширение файла</value>
+  </data>
+  <data name="FillFromDesktop" xml:space="preserve">
+    <value>Перенести с рабочего стола</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="ForMenusPanelsAndPaddockSWindows" xml:space="preserve">
+    <value>Оформление меню, панелей и окон Paddock</value>
+  </data>
+  <data name="Frost" xml:space="preserve">
+    <value>Почти белый</value>
+  </data>
+  <data name="FrostedGlass" xml:space="preserve">
+    <value>Матовое стекло</value>
+  </data>
+  <data name="GENERAL" xml:space="preserve">
+    <value>ОБЩИЕ</value>
+  </data>
+  <data name="GameShortcutsGames" xml:space="preserve">
+    <value>Ярлыки игр → Игры</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>Игры</value>
+  </data>
+  <data name="Graphite" xml:space="preserve">
+    <value>Графитовый</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Зелёный</value>
+  </data>
+  <data name="GroupYourDesktopIconsIntoTidyAreas" xml:space="preserve">
+    <value>Соберите значки рабочего стола в группы.</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Скрыт</value>
+  </data>
+  <data name="HideDesktopIconsToo" xml:space="preserve">
+    <value>Также скрывать значки рабочего стола</value>
+  </data>
+  <data name="HideItAllForAClearDesktop" xml:space="preserve">
+    <value>Скрывайте группы, когда они мешают</value>
+  </data>
+  <data name="HidePaddocks" xml:space="preserve">
+    <value>Скрыть группы</value>
+  </data>
+  <data name="HidesAndShowsYourPaddocksFromAny" xml:space="preserve">
+    <value>Скрывает и показывает группы из любой программы</value>
+  </data>
+  <data name="HidingPaddocksAlsoHidesTheIconsLeft" xml:space="preserve">
+    <value>Вместе с группами скрываются значки вне групп</value>
+  </data>
+  <data name="HoldCtrlAltOrWinAndPress" xml:space="preserve">
+    <value>Удерживая Ctrl, Alt или Win, нажмите нужную клавишу. Esc оставляет прежнее сочетание.</value>
+  </data>
+  <data name="HoldTheRightMouseButtonOnAn" xml:space="preserve">
+    <value>Зажмите правую кнопку мыши в пустом месте рабочего стола и выделите область.</value>
+  </data>
+  <data name="HoldTheRightMouseButtonOnAn2" xml:space="preserve">
+    <value>Зажмите правую кнопку мыши в пустом месте и выделите область для группы</value>
+  </data>
+  <data name="HoldTheRightMouseButtonOnAn3" xml:space="preserve">
+    <value>Зажмите правую кнопку мыши в пустом месте и выделите область. Значки внутри области попадут в группу. Обычный щелчок правой кнопкой откроет меню рабочего стола.</value>
+  </data>
+  <data name="HowMuchOfTheColourCoversWhat" xml:space="preserve">
+    <value>Насколько сильно цвет перекрывает фон рабочего стола</value>
+  </data>
+  <data name="HowStronglyIconsTakeOnTheTint" xml:space="preserve">
+    <value>Насколько сильно оттенок меняет цвет значков</value>
+  </data>
+  <data name="HowToUsePaddock" xml:space="preserve">
+    <value>Как пользоваться Paddock</value>
+  </data>
+  <data name="ICONSIZE" xml:space="preserve">
+    <value>РАЗМЕР ЗНАЧКОВ</value>
+  </data>
+  <data name="ICONTINT" xml:space="preserve">
+    <value>ОТТЕНОК ЗНАЧКОВ</value>
+  </data>
+  <data name="IconsInPaddocksAreOnScreenOnly" xml:space="preserve">
+    <value>Группы со значками видны на рабочем столе, пока запущен Paddock.</value>
+  </data>
+  <data name="IconsInPaddocksAreOrdinaryFilesIn" xml:space="preserve">
+    <value>Значки из групп хранятся в папке {0}. </value>
+  </data>
+  <data name="IconsWaitInTheirPaddocksAndAre" xml:space="preserve">
+    <value>При следующем запуске Paddock группы снова появятся со всеми значками.</value>
+  </data>
+  <data name="Images" xml:space="preserve">
+    <value>Изображения</value>
+  </data>
+  <data name="ImagesScreenshots" xml:space="preserve">
+    <value>Изображения → Скриншоты</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>Входящие</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Установщики</value>
+  </data>
+  <data name="InstallersAndPrograms" xml:space="preserve">
+    <value>Установщики и программы</value>
+  </data>
+  <data name="InstallersInstallers" xml:space="preserve">
+    <value>Установщики → Установщики</value>
+  </data>
+  <data name="ItemsThatComeFromThisFolder" xml:space="preserve">
+    <value>Выберите исходную папку элементов</value>
+  </data>
+  <data name="ItemsYouDragOutOfAPaddock" xml:space="preserve">
+    <value>Элементы, которые вы вытащили из группы, останутся там, куда вы их положили.</value>
+  </data>
+  <data name="ItsIconInTheTaskbarSCorner" xml:space="preserve">
+    <value>В меню значка рядом с часами можно создать группу, открыть настройки или выйти из Paddock. </value>
+  </data>
+  <data name="ItsIconsGoBackToTheDesktop" xml:space="preserve">
+    <value>Значки из группы вернутся на рабочий стол</value>
+  </data>
+  <data name="ItsSettingsWereMissingOrDamagedSo" xml:space="preserve">
+    <value>Файл настроек отсутствовал или был повреждён. Восстановлено групп из их папок: {0}.</value>
+  </data>
+  <data name="KeepVisibleWhenHiding" xml:space="preserve">
+    <value>Оставлять группу видимой</value>
+  </data>
+  <data name="KeyboardShortcut" xml:space="preserve">
+    <value>Сочетание клавиш</value>
+  </data>
+  <data name="KindOfItemIs" xml:space="preserve">
+    <value>Категория элемента</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Применяется после перезапуска Paddock</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Крупные</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="LockPositionAndSize" xml:space="preserve">
+    <value>Закрепить положение и размер</value>
+  </data>
+  <data name="LockedRightClickToUnlock" xml:space="preserve">
+    <value>Закреплено. Щёлкните правой кнопкой, чтобы открепить</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="Media" xml:space="preserve">
+    <value>Музыка и видео</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Средние</value>
+  </data>
+  <data name="Mono" xml:space="preserve">
+    <value>Серый</value>
+  </data>
+  <data name="Mono2" xml:space="preserve">
+    <value>Моно</value>
+  </data>
+  <data name="Move" xml:space="preserve">
+    <value>Переместить</value>
+  </data>
+  <data name="Move0DesktopItems" xml:space="preserve">
+    <value>Переместить элементы с рабочего стола? Количество: {0}.</value>
+  </data>
+  <data name="Move1DesktopItem" xml:space="preserve">
+    <value>Переместить один элемент с рабочего стола?</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Ниже</value>
+  </data>
+  <data name="MoveItemsDetail" xml:space="preserve">
+    <value>Категория: {0}. Количество: {1}.
+
+Чтобы вернуть элементы на рабочий стол, перетащите их из группы или закройте группу.</value>
+  </data>
+  <data name="MoveItemsIntoPaddock" xml:space="preserve">
+    <value>Переместить элементы в группу «{0}»?</value>
+  </data>
+  <data name="MoveResizeRollUp" xml:space="preserve">
+    <value>Перемещайте, сворачивайте и меняйте размер групп</value>
+  </data>
+  <data name="MoveRuleDown" xml:space="preserve">
+    <value>Переместить правило ниже</value>
+  </data>
+  <data name="MoveRuleUp" xml:space="preserve">
+    <value>Переместить правило выше</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Выше</value>
+  </data>
+  <data name="Moved0ItemSBackToThe" xml:space="preserve">
+    <value>Возвращено на рабочий стол: {0}.</value>
+  </data>
+  <data name="MusicAndVideo" xml:space="preserve">
+    <value>Музыка и видео</value>
+  </data>
+  <data name="NEWPADDOCKS" xml:space="preserve">
+    <value>НОВЫЕ ГРУППЫ</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Имени</value>
+  </data>
+  <data name="NameMatches" xml:space="preserve">
+    <value>Имя по маске</value>
+  </data>
+  <data name="NameMatchesRegex" xml:space="preserve">
+    <value>Имя по регулярному выражению</value>
+  </data>
+  <data name="NewItemsOnYourDesktopGoStraight" xml:space="preserve">
+    <value>Новые элементы рабочего стола автоматически попадают в группы. Правила проверяются сверху вниз, до первого совпадения.</value>
+  </data>
+  <data name="NewPaddock" xml:space="preserve">
+    <value>Новая группа</value>
+  </data>
+  <data name="NewPaddock2" xml:space="preserve">
+    <value>Новая группа…</value>
+  </data>
+  <data name="NoDesktopItemsInCategory" xml:space="preserve">
+    <value>На рабочем столе нет элементов категории «{0}».</value>
+  </data>
+  <data name="NoIconTint" xml:space="preserve">
+    <value>Без оттенка</value>
+  </data>
+  <data name="NoRulesYetAddOneBelowFor" xml:space="preserve">
+    <value>Правил пока нет. Добавьте правило, например для перемещения PDF в группу «Документы».</value>
+  </data>
+  <data name="NoTintIconsInTheirOwnColours" xml:space="preserve">
+    <value>Исходные цвета значков</value>
+  </data>
+  <data name="NothingOnTheDesktopMatchesARule" xml:space="preserve">
+    <value>На рабочем столе нет элементов, подходящих под правила.</value>
+  </data>
+  <data name="NothingToCollect" xml:space="preserve">
+    <value>Переносить нечего</value>
+  </data>
+  <data name="NothingToOrganize" xml:space="preserve">
+    <value>Распределять нечего</value>
+  </data>
+  <data name="NothingToRestore" xml:space="preserve">
+    <value>Возвращать нечего</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="OfficeAndDocuments" xml:space="preserve">
+    <value>Офис и документы</value>
+  </data>
+  <data name="OnDoubleClick" xml:space="preserve">
+    <value>Двойным щелчком</value>
+  </data>
+  <data name="OnHover" xml:space="preserve">
+    <value>При наведении</value>
+  </data>
+  <data name="OnHover2" xml:space="preserve">
+    <value>Наведение</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Непрозрачность</value>
+  </data>
+  <data name="OpenIconsFolder" xml:space="preserve">
+    <value>Открыть папку значков</value>
+  </data>
+  <data name="OpenLog" xml:space="preserve">
+    <value>Открыть журнал</value>
+  </data>
+  <data name="OpenRolledUpPaddocks" xml:space="preserve">
+    <value>Разворачивать свёрнутые группы</value>
+  </data>
+  <data name="OpenSettingsFolder" xml:space="preserve">
+    <value>Открыть папку настроек</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> или </value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Оранжевый</value>
+  </data>
+  <data name="OrganizeDesktopNow" xml:space="preserve">
+    <value>Распределить сейчас</value>
+  </data>
+  <data name="OrganizeNewDesktopItemsAutomatically" xml:space="preserve">
+    <value>Автоматически распределять новые элементы рабочего стола</value>
+  </data>
+  <data name="PDFsDocuments" xml:space="preserve">
+    <value>Файлы PDF → Документы</value>
+  </data>
+  <data name="PaddockCouldNotPutTheIconsBack" xml:space="preserve">
+    <value>Не удалось вернуть значки: {0}
+
+Они остались в скрытой папке Desktop\.Paddock.</value>
+  </data>
+  <data name="PaddockFoundLostIcons" xml:space="preserve">
+    <value>Paddock нашёл потерянные значки</value>
+  </data>
+  <data name="PaddockIsRunning" xml:space="preserve">
+    <value>Paddock запущен</value>
+  </data>
+  <data name="PaddockKeptStoppingSoItIsNot" xml:space="preserve">
+    <value>Paddock несколько раз завершился с ошибкой и сейчас закрыт.</value>
+  </data>
+  <data name="PaddockLivesByTheClock" xml:space="preserve">
+    <value>Значок Paddock рядом с часами</value>
+  </data>
+  <data name="PaddockName" xml:space="preserve">
+    <value>Название группы</value>
+  </data>
+  <data name="PaddockOutline" xml:space="preserve">
+    <value>Контур группы</value>
+  </data>
+  <data name="PaddockQuickGuide" xml:space="preserve">
+    <value>Краткая справка Paddock</value>
+  </data>
+  <data name="PaddockRebuiltYourPaddocks" xml:space="preserve">
+    <value>Paddock восстановил группы</value>
+  </data>
+  <data name="PaddockRestarted" xml:space="preserve">
+    <value>Paddock перезапущен</value>
+  </data>
+  <data name="PaddockSettings" xml:space="preserve">
+    <value>Настройки Paddock</value>
+  </data>
+  <data name="PaddockStoppedUnexpectedlyAndHasStartedAgain" xml:space="preserve">
+    <value>Работа Paddock неожиданно прервалась. Приложение перезапущено, группы снова на рабочем столе.</value>
+  </data>
+  <data name="PaddocksLineUpWithEachOtherAnd" xml:space="preserve">
+    <value>Группы выравниваются по краям экрана и соседних групп. Удерживайте Alt для свободного перемещения.</value>
+  </data>
+  <data name="PickAColour" xml:space="preserve">
+    <value>Выбор цвета</value>
+  </data>
+  <data name="PickAColourFromTheScreen" xml:space="preserve">
+    <value>Выбрать цвет на экране</value>
+  </data>
+  <data name="PickATintFromTheScreen" xml:space="preserve">
+    <value>Выбрать оттенок на экране</value>
+  </data>
+  <data name="PickIconTint" xml:space="preserve">
+    <value>Выбрать оттенок значков</value>
+  </data>
+  <data name="PickPaddockColour" xml:space="preserve">
+    <value>Выбрать цвет группы</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Розовый</value>
+  </data>
+  <data name="Press0" xml:space="preserve">
+    <value>нажмите {0}</value>
+  </data>
+  <data name="PressAShortcut" xml:space="preserve">
+    <value>Введите сочетание…</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Фиолетовый</value>
+  </data>
+  <data name="PutAll0IconsBackOnThe" xml:space="preserve">
+    <value>Вернуть все значки на рабочий стол? Количество: {0}.</value>
+  </data>
+  <data name="PutIconsBackOnTheDesktopAnd" xml:space="preserve">
+    <value>Вернуть значки на рабочий стол и выйти</value>
+  </data>
+  <data name="PutItIn" xml:space="preserve">
+    <value>в группу</value>
+  </data>
+  <data name="PutTheIconInYourPaddocksBack" xml:space="preserve">
+    <value>Вернуть значок из группы на рабочий стол?</value>
+  </data>
+  <data name="QuickGuide" xml:space="preserve">
+    <value>Краткая справка</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>Восстановленные</value>
+  </data>
+  <data name="Recovered0" xml:space="preserve">
+    <value>Восстановленные {0}</value>
+  </data>
+  <data name="RemoveRule" xml:space="preserve">
+    <value>Удалить правило</value>
+  </data>
+  <data name="RemoveThisRule" xml:space="preserve">
+    <value>Удалить это правило</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Переименовать</value>
+  </data>
+  <data name="RenameItOrPressF2SortIt" xml:space="preserve">
+    <value>В меню можно переименовать группу (или нажать F2), отсортировать значки, закрепить группу, настроить фон и добавить правила автосортировки.</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Вернуть</value>
+  </data>
+  <data name="RestoreAllIconsToDesktop" xml:space="preserve">
+    <value>Вернуть все значки на рабочий стол…</value>
+  </data>
+  <data name="RightClickAPaddockForEverythingElse" xml:space="preserve">
+    <value>Откройте меню группы правой кнопкой</value>
+  </data>
+  <data name="RightClickThisIconAndChooseNew" xml:space="preserve">
+    <value>Щёлкните правой кнопкой по этому значку, выберите «Новая группа…» и выделите область на рабочем столе.</value>
+  </data>
+  <data name="RollUp" xml:space="preserve">
+    <value>Свернуть</value>
+  </data>
+  <data name="Rose" xml:space="preserve">
+    <value>Малиновый</value>
+  </data>
+  <data name="RuleChoice" xml:space="preserve">
+    <value>Вариант условия</value>
+  </data>
+  <data name="RuleEnabled" xml:space="preserve">
+    <value>Правило включено</value>
+  </data>
+  <data name="RuleValue" xml:space="preserve">
+    <value>Значение условия</value>
+  </data>
+  <data name="Rules" xml:space="preserve">
+    <value>Правила…</value>
+  </data>
+  <data name="RulesThatPutNewDesktopItemsIn" xml:space="preserve">
+    <value>Правила распределения новых элементов по группам</value>
+  </data>
+  <data name="RulesThatPutNewDesktopItemsIn2" xml:space="preserve">
+    <value>Правила распределения новых элементов по группам</value>
+  </data>
+  <data name="RulesThatPutNewDesktopItemsInto" xml:space="preserve">
+    <value>Правила распределения новых элементов рабочего стола по группам</value>
+  </data>
+  <data name="SHOWANDHIDE" xml:space="preserve">
+    <value>ПОКАЗ И СКРЫТИЕ</value>
+  </data>
+  <data name="Sand" xml:space="preserve">
+    <value>Песочный</value>
+  </data>
+  <data name="Screenshots" xml:space="preserve">
+    <value>Скриншоты</value>
+  </data>
+  <data name="Serif" xml:space="preserve">
+    <value>Засечки</value>
+  </data>
+  <data name="SerifFont" xml:space="preserve">
+    <value>Шрифт с засечками</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Настройки…</value>
+  </data>
+  <data name="SettingsSaveDescription" xml:space="preserve">
+    <value>Изменения сохраняются автоматически</value>
+  </data>
+  <data name="ShortcutToAnAppFor" xml:space="preserve">
+    <value>Ярлык программы из категории</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>Ярлыки</value>
+  </data>
+  <data name="ShowPaddocks" xml:space="preserve">
+    <value>Показать группы</value>
+  </data>
+  <data name="ShowTitleOnHover" xml:space="preserve">
+    <value>Показывать при наведении</value>
+  </data>
+  <data name="Slate" xml:space="preserve">
+    <value>Серо-синий</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Мелкие</value>
+  </data>
+  <data name="SnapIntoPlace" xml:space="preserve">
+    <value>Привязка групп</value>
+  </data>
+  <data name="SoThatNothingIsOutOfSight" xml:space="preserve">
+    <value>
+
+Возвращено значков на рабочий стол: {0}.</value>
+  </data>
+  <data name="Solid" xml:space="preserve">
+    <value>Сплошной</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Сортировать по</value>
+  </data>
+  <data name="Spacing" xml:space="preserve">
+    <value>Расстояние</value>
+  </data>
+  <data name="SpacingFormat" xml:space="preserve">
+    <value>{0:F0} пкс</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Запускать вместе с Windows</value>
+  </data>
+  <data name="StaysOnScreenWhenYouHideYour" xml:space="preserve">
+    <value>Эта группа останется видимой, когда вы скрываете остальные</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="SystemFont" xml:space="preserve">
+    <value>Системный шрифт</value>
+  </data>
+  <data name="TITLE" xml:space="preserve">
+    <value>ЗАГОЛОВОК</value>
+  </data>
+  <data name="TargetPaddock" xml:space="preserve">
+    <value>Целевая группа</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>Бирюзовый</value>
+  </data>
+  <data name="LostIconsDetail" xml:space="preserve">
+    <value>Значки, которые потеряли свою группу, помещены в «Восстановленные». Количество: {0}. Их можно перетащить в другое место.</value>
+  </data>
+  <data name="Text0IconTint" xml:space="preserve">
+    <value>Оттенок значков: {0}</value>
+  </data>
+  <data name="Text0IconsAreInYourPaddocksWhile" xml:space="preserve">
+    <value>Значков в группах: {0}. Пока Paddock закрыт, эти значки хранятся в папке {1}.</value>
+  </data>
+  <data name="Text0Into1" xml:space="preserve">
+    <value>•  «{1}» — {0}</value>
+  </data>
+  <data name="Text0IsInUseByAnotherProgram" xml:space="preserve">
+    <value>Сочетание {0} уже занято другой программой. Выберите другое.</value>
+  </data>
+  <data name="Text0Of1IconsAreBackOn" xml:space="preserve">
+    <value>Возвращено значков: {0} из {1}</value>
+  </data>
+  <data name="Text1IconIsInAPaddockWhile" xml:space="preserve">
+    <value>В группе находится один значок. Пока Paddock закрыт, значок хранится в папке {0}.</value>
+  </data>
+  <data name="ThatIsNotARegularExpressionPaddock" xml:space="preserve">
+    <value>Проверьте синтаксис регулярного выражения.</value>
+  </data>
+  <data name="TheGapSnappingKeepsBetweenPaddocks" xml:space="preserve">
+    <value>Промежуток между группами при привязке</value>
+  </data>
+  <data name="TheRestCouldNotBeMovedA" xml:space="preserve">
+    <value>Остальные значки остались в группах. Возможно, какие-то файлы открыты в другой программе. Попробуйте ещё раз чуть позже.</value>
+  </data>
+  <data name="TheWallpaperShowsThroughBlurred" xml:space="preserve">
+    <value>Обои видны сквозь размытый фон</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="ThereWasNothingToPutBack" xml:space="preserve">
+    <value>Возвращать нечего.</value>
+  </data>
+  <data name="TheyLeaveTheDesktopForThesePaddocks" xml:space="preserve">
+    <value>Чтобы вернуть элементы на рабочий стол, перетащите их из группы или закройте группу.</value>
+  </data>
+  <data name="ThisRuleIsIncomplete" xml:space="preserve">
+    <value>Заполните условие правила.</value>
+  </data>
+  <data name="TintStrength" xml:space="preserve">
+    <value>Интенсивность оттенка</value>
+  </data>
+  <data name="ToHideYourPaddocks" xml:space="preserve">
+    <value>, чтобы скрыть группы</value>
+  </data>
+  <data name="Troubleshooting" xml:space="preserve">
+    <value>Диагностика</value>
+  </data>
+  <data name="TurnThisRuleOnOrOff" xml:space="preserve">
+    <value>Включить или отключить правило</value>
+  </data>
+  <data name="TypeANameToMatch" xml:space="preserve">
+    <value>Введите шаблон имени.</value>
+  </data>
+  <data name="TypeAtLeastOneFileType" xml:space="preserve">
+    <value>Введите хотя бы одно расширение файла.</value>
+  </data>
+  <data name="UseTheTrayMenu" xml:space="preserve">
+    <value>воспользуйтесь меню значка рядом с часами</value>
+  </data>
+  <data name="WelcomeToPaddock" xml:space="preserve">
+    <value>Добро пожаловать в Paddock</value>
+  </data>
+  <data name="WhatHappenedIsIn0StartPaddock" xml:space="preserve">
+    <value>
+
+Подробности в журнале {0}. Paddock можно запустить снова.</value>
+  </data>
+  <data name="WhatPaddockHasBeenDoingUsefulWhen" xml:space="preserve">
+    <value>Журнал работы Paddock для диагностики</value>
+  </data>
+  <data name="When" xml:space="preserve">
+    <value>Если</value>
+  </data>
+  <data name="WhereTheIconsInYourPaddocksAre" xml:space="preserve">
+    <value>Здесь хранятся значки из групп</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Жёлтый</value>
+  </data>
+  <data name="YourPaddocksAreEmptyEveryIconIs" xml:space="preserve">
+    <value>Группы пусты. Все значки уже на рабочем столе.</value>
+  </data>
+  <data name="YourPaddocksAreThereAsSoonAs" xml:space="preserve">
+    <value>Группы появятся сразу после входа в Windows</value>
+  </data>
+</root>

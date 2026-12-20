@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using Paddock.Core.Models;
 
 namespace Paddock.Core.Services;
@@ -477,7 +478,7 @@ public class PaddockManager
         paddock.Icons = [];
         paddock.Style ??= new PaddockStyle();
         if (string.IsNullOrWhiteSpace(paddock.Title))
-            paddock.Title = "Recovered";
+            paddock.Title = UiText.Get("Recovered");
 
         _settingsService.GetActiveCorral().Paddocks.Add(paddock);
         SaveLayout();

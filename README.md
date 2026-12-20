@@ -36,7 +36,9 @@ Create styled zones on your desktop to group and organize icons. Clean, minimal,
 
 **Lives on the desktop** — Zones sit above the wallpaper and desktop icons but always below every application window: they never cover what you are working on, even when you click them. Show Desktop (Win+D) brings them along with the desktop. The bare desktop keeps behaving normally — right-click, rubber-band selection and icon dragging are untouched, because Paddock puts no overlay there.
 
-**Settings & Quick Guide** — Tray icon → **Settings…**: every change applies as you make it. Set the hide/show shortcut by clicking it and pressing the keys you want; Settings tells you if another program already uses them. The **Quick Guide** — shown once when Paddock first runs, and always in the tray menu — explains every gesture on one page.
+**Settings & Quick Guide** — Tray icon → **Settings…**: most changes apply as you make them. Set the hide/show shortcut by clicking it and pressing the keys you want; Settings tells you if another program already uses them. The **Quick Guide** — shown once when Paddock first runs, and always in the tray menu — explains every gesture on one page.
+
+**Language** — Choose **English** or **Русский** under **Settings → General → Language**, then restart Paddock. The initial language follows Windows when its display language is Russian and defaults to English otherwise.
 
 **Startup** — Optionally runs on Windows startup, and only ever one copy at a time: starting Paddock again while it is running simply opens Settings.
 

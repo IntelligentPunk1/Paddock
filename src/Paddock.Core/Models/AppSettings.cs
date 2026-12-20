@@ -14,6 +14,9 @@ public class AppSettings
     /// <summary>"dark", "light", or "system" to follow the Windows app theme.</summary>
     public string GlobalTheme { get; set; } = "dark";
 
+    /// <summary>"en", "ru", or null to use the Windows display language when supported.</summary>
+    public string? Language { get; set; }
+
     /// <summary>The welcome guide has been shown (or was not needed): never show it unasked again.</summary>
     public bool WelcomeShown { get; set; }
     public bool QuickHideEnabled { get; set; } = true;

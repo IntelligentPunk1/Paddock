@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -115,14 +116,14 @@ internal sealed class PaddockHost : IDisposable
         if (recovered.Rebuilt > 0)
         {
             _app.Notify(
-                "Paddock rebuilt your paddocks",
-                $"Its settings were missing or damaged, so {recovered.Rebuilt} paddock(s) were rebuilt from their folders.");
+                UiText.Get("PaddockRebuiltYourPaddocks"),
+                UiText.Format("ItsSettingsWereMissingOrDamagedSo", recovered.Rebuilt));
         }
         else if (recovered.Icons > 0)
         {
             _app.Notify(
-                "Paddock found lost icons",
-                $"{recovered.Icons} icon(s) had lost their paddock. They are in \"Recovered\" — drag them wherever you like.");
+                UiText.Get("PaddockFoundLostIcons"),
+                UiText.Format("LostIconsDetail", recovered.Icons));
         }
     }
 
@@ -177,7 +178,7 @@ internal sealed class PaddockHost : IDisposable
             {
                 var spot = _app.LayoutEngine.FindFreeSpot(manager.GetPaddocks(), primary, size.Width, size.Height, gap)
                            ?? (primary.Left + gap * (i + 1), primary.Top + gap * (i + 1));
-                var title = homeless.Count == 1 ? "Recovered" : $"Recovered {i + 1}";
+                var title = homeless.Count == 1 ? UiText.Get("Recovered") : UiText.Format("Recovered0", i + 1);
 
                 manager.AdoptFolder(homeless[i], title, spot.X, spot.Y, size.Width, size.Height);
                 adopted.Add(homeless[i]);
@@ -232,10 +233,10 @@ internal sealed class PaddockHost : IDisposable
         Rect screenArea,
         bool beginRename = false,
         bool collectIconsUnderneath = false,
-        string title = "New Paddock")
+        string? title = null)
     {
         var model = _app.PaddockManager.CreatePaddock(
-            title: title,
+            title: title ?? UiText.Get("NewPaddock"),
             x: screenArea.X,
             y: screenArea.Y,
             width: screenArea.Width,

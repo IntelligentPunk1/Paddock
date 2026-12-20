@@ -1,0 +1,867 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ARRANGING" xml:space="preserve">
+    <value>ARRANGING</value>
+  </data>
+  <data name="AddRule" xml:space="preserve">
+    <value>Add Rule ▾</value>
+  </data>
+  <data name="AllItems" xml:space="preserve">
+    <value>All items</value>
+  </data>
+  <data name="Always" xml:space="preserve">
+    <value>Always</value>
+  </data>
+  <data name="Amber" xml:space="preserve">
+    <value>Amber</value>
+  </data>
+  <data name="AndDesktopIcons" xml:space="preserve">
+    <value> and desktop icons</value>
+  </data>
+  <data name="AndRestoreAllIconsToDesktopPuts" xml:space="preserve">
+    <value>and Restore All Icons to Desktop puts everything back.</value>
+  </data>
+  <data name="AnyOtherFile" xml:space="preserve">
+    <value>Any other file</value>
+  </data>
+  <data name="AnythingElse" xml:space="preserve">
+    <value>Anything else</value>
+  </data>
+  <data name="AnythingFromDownloadsDownloads" xml:space="preserve">
+    <value>Anything from Downloads → Downloads</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance2" xml:space="preserve">
+    <value>Appearance…</value>
+  </data>
+  <data name="ApplyTheRulesToWhatIsOn" xml:space="preserve">
+    <value>Apply the rules to what is on the desktop already</value>
+  </data>
+  <data name="Archives" xml:space="preserve">
+    <value>Archives</value>
+  </data>
+  <data name="Ascending" xml:space="preserve">
+    <value>Ascending</value>
+  </data>
+  <data name="AutoOrganize" xml:space="preserve">
+    <value>Auto-Organize…</value>
+  </data>
+  <data name="AutoOrganize2" xml:space="preserve">
+    <value>Auto-Organize</value>
+  </data>
+  <data name="BACKGROUND" xml:space="preserve">
+    <value>BACKGROUND</value>
+  </data>
+  <data name="BackToTheStandardLook" xml:space="preserve">
+    <value>Back to the standard look</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="BrowsersAndTheWeb" xml:space="preserve">
+    <value>Browsers and the web</value>
+  </data>
+  <data name="COLOR" xml:space="preserve">
+    <value>COLOR</value>
+  </data>
+  <data name="CameFromTheFolder" xml:space="preserve">
+    <value>Came from the folder</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ChangeKeyboardShortcut" xml:space="preserve">
+    <value>Change keyboard shortcut</value>
+  </data>
+  <data name="ChatAndCalls" xml:space="preserve">
+    <value>Chat and calls</value>
+  </data>
+  <data name="Choose" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="ChooseAFolder" xml:space="preserve">
+    <value>Choose a folder.</value>
+  </data>
+  <data name="ChooseAPaddockForItToFill" xml:space="preserve">
+    <value>Choose a paddock for it to fill.</value>
+  </data>
+  <data name="ClickThenPressTheShortcutYouWant" xml:space="preserve">
+    <value>Click, then press the shortcut you want</value>
+  </data>
+  <data name="ClickToPickAColourArrowKeys" xml:space="preserve">
+    <value>Click to pick a colour · arrow keys to fine-tune · Esc to cancel</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ClosePaddock" xml:space="preserve">
+    <value>Close Paddock</value>
+  </data>
+  <data name="Compact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="Condition" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="CreatePaddockHere" xml:space="preserve">
+    <value>Create paddock here</value>
+  </data>
+  <data name="CreatesA0PaddockIfYouHave" xml:space="preserve">
+    <value>Creates a "{0}" paddock if you have none</value>
+  </data>
+  <data name="Creative" xml:space="preserve">
+    <value>Creative</value>
+  </data>
+  <data name="CreativeAppShortcutsCreative" xml:space="preserve">
+    <value>Creative app shortcuts → Creative</value>
+  </data>
+  <data name="CreativeWork" xml:space="preserve">
+    <value>Creative work</value>
+  </data>
+  <data name="CustomRule" xml:space="preserve">
+    <value>Custom rule</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="DateModified" xml:space="preserve">
+    <value>Date Modified</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="DimsTheScreenSoYouCanDrag" xml:space="preserve">
+    <value>Dims the screen so you can drag out a new paddock</value>
+  </data>
+  <data name="DoItAgainToBringThemBack" xml:space="preserve">
+    <value>. Do it again to bring them back.</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="DoubleClickATitleToRollA" xml:space="preserve">
+    <value>Double-click a title to roll a paddock up. On hover, it opens while the pointer rests on it.</value>
+  </data>
+  <data name="DoubleClickAnEmptySpotOnThe" xml:space="preserve">
+    <value>double-click an empty spot on the desktop</value>
+  </data>
+  <data name="DoubleClickAnEmptySpotToHide" xml:space="preserve">
+    <value>Double-click an empty spot to hide your paddocks, and again to show them</value>
+  </data>
+  <data name="DoubleClickDesktop" xml:space="preserve">
+    <value>Double-click Desktop</value>
+  </data>
+  <data name="DoubleClickTheDesktop" xml:space="preserve">
+    <value>Double-click the desktop</value>
+  </data>
+  <data name="DoubleClickingTheTitleDoesTheSame" xml:space="preserve">
+    <value>Double-clicking the title does the same</value>
+  </data>
+  <data name="DoubleClickingThisIconOrAnEmpty" xml:space="preserve">
+    <value>Double-clicking this icon, or an empty spot on the desktop, does the same</value>
+  </data>
+  <data name="DownloadedFromTheInternet" xml:space="preserve">
+    <value>Downloaded from the internet</value>
+  </data>
+  <data name="Downloads" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="DragAPaddockByItsTitleAnd" xml:space="preserve">
+    <value>Drag a paddock by its title, and resize it from any edge or corner. Paddocks snap to each other — hold Alt to place one freely. Double-click the title to roll it up.</value>
+  </data>
+  <data name="DragDesktopIconsHereOrRightClick" xml:space="preserve">
+    <value>Drag desktop icons here
+or right-click to fill from the desktop</value>
+  </data>
+  <data name="DragIconsInAndOut" xml:space="preserve">
+    <value>Drag icons in and out</value>
+  </data>
+  <data name="DragToDrawANewPaddockEsc" xml:space="preserve">
+    <value>Drag to draw a new paddock · Esc to cancel</value>
+  </data>
+  <data name="DrawANewPaddockOnTheDesktop" xml:space="preserve">
+    <value>Draw a new paddock on the desktop</value>
+  </data>
+  <data name="DrawAPaddock" xml:space="preserve">
+    <value>Draw a paddock</value>
+  </data>
+  <data name="DrawAPaddock2" xml:space="preserve">
+    <value>Draw a Paddock</value>
+  </data>
+  <data name="DrawOnTheDesktop" xml:space="preserve">
+    <value>Draw on the desktop</value>
+  </data>
+  <data name="DropIconsFilesAndFoldersOnA" xml:space="preserve">
+    <value>Drop icons, files and folders on a paddock; drag them out to put them back on the desktop. Double-click opens them. Ctrl and Shift select several, and the arrow keys and Enter work too.</value>
+  </data>
+  <data name="EGIMGD" xml:space="preserve">
+    <value>e.g. ^IMG_\d+</value>
+  </data>
+  <data name="EGPdfDocx" xml:space="preserve">
+    <value>e.g. .pdf, .docx</value>
+  </data>
+  <data name="EGScreenshotScan" xml:space="preserve">
+    <value>e.g. Screenshot*; Scan *</value>
+  </data>
+  <data name="EmptiesEveryPaddockThePaddocksStay" xml:space="preserve">
+    <value>Empties every paddock; the paddocks stay</value>
+  </data>
+  <data name="EveryIconReturnsToTheDesktopYour" xml:space="preserve">
+    <value>Every icon returns to the desktop. Your paddocks stay, but empty.</value>
+  </data>
+  <data name="EveryPaddockIsEmptiedThePaddocksThemselves" xml:space="preserve">
+    <value>Every paddock is emptied. The paddocks themselves stay where they are.</value>
+  </data>
+  <data name="EverythingElse" xml:space="preserve">
+    <value>Everything else</value>
+  </data>
+  <data name="EverythingElseInbox" xml:space="preserve">
+    <value>Everything else → Inbox</value>
+  </data>
+  <data name="EverythingPaddockDoesOnOnePage" xml:space="preserve">
+    <value>Everything Paddock does, on one page.</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Exit2" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="ExitPaddock" xml:space="preserve">
+    <value>Exit Paddock</value>
+  </data>
+  <data name="ExitPaddock2" xml:space="preserve">
+    <value>Exit Paddock?</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="FONT" xml:space="preserve">
+    <value>FONT</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>File Size</value>
+  </data>
+  <data name="FileType" xml:space="preserve">
+    <value>File Type</value>
+  </data>
+  <data name="FileTypeIs" xml:space="preserve">
+    <value>File type is</value>
+  </data>
+  <data name="FillFromDesktop" xml:space="preserve">
+    <value>Fill from Desktop</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="ForMenusPanelsAndPaddockSWindows" xml:space="preserve">
+    <value>For menus, panels and Paddock's windows</value>
+  </data>
+  <data name="Frost" xml:space="preserve">
+    <value>Frost</value>
+  </data>
+  <data name="FrostedGlass" xml:space="preserve">
+    <value>Frosted glass</value>
+  </data>
+  <data name="GENERAL" xml:space="preserve">
+    <value>GENERAL</value>
+  </data>
+  <data name="GameShortcutsGames" xml:space="preserve">
+    <value>Game shortcuts → Games</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>Games</value>
+  </data>
+  <data name="Graphite" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="GroupYourDesktopIconsIntoTidyAreas" xml:space="preserve">
+    <value>Group your desktop icons into tidy areas. Here is how.</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="HideDesktopIconsToo" xml:space="preserve">
+    <value>Hide desktop icons too</value>
+  </data>
+  <data name="HideItAllForAClearDesktop" xml:space="preserve">
+    <value>Hide it all for a clear desktop</value>
+  </data>
+  <data name="HidePaddocks" xml:space="preserve">
+    <value>Hide Paddocks</value>
+  </data>
+  <data name="HidesAndShowsYourPaddocksFromAny" xml:space="preserve">
+    <value>Hides and shows your paddocks from any program</value>
+  </data>
+  <data name="HidingPaddocksAlsoHidesTheIconsLeft" xml:space="preserve">
+    <value>Hiding paddocks also hides the icons left on the desktop</value>
+  </data>
+  <data name="HoldCtrlAltOrWinAndPress" xml:space="preserve">
+    <value>Hold Ctrl, Alt or Win and press a key. Esc keeps the current one.</value>
+  </data>
+  <data name="HoldTheRightMouseButtonOnAn" xml:space="preserve">
+    <value>Hold the right mouse button on an empty part of the desktop and drag out an area.</value>
+  </data>
+  <data name="HoldTheRightMouseButtonOnAn2" xml:space="preserve">
+    <value>Hold the right mouse button on an empty spot and drag to draw a paddock</value>
+  </data>
+  <data name="HoldTheRightMouseButtonOnAn3" xml:space="preserve">
+    <value>Hold the right mouse button on an empty part of the desktop and drag. Icons you draw over move in. A plain right-click still opens the desktop menu.</value>
+  </data>
+  <data name="HowMuchOfTheColourCoversWhat" xml:space="preserve">
+    <value>How much of the colour covers what is behind</value>
+  </data>
+  <data name="HowStronglyIconsTakeOnTheTint" xml:space="preserve">
+    <value>How strongly icons take on the tint</value>
+  </data>
+  <data name="HowToUsePaddock" xml:space="preserve">
+    <value>How to use Paddock</value>
+  </data>
+  <data name="ICONSIZE" xml:space="preserve">
+    <value>ICON SIZE</value>
+  </data>
+  <data name="ICONTINT" xml:space="preserve">
+    <value>ICON TINT</value>
+  </data>
+  <data name="IconsInPaddocksAreOnScreenOnly" xml:space="preserve">
+    <value>Icons in paddocks are on screen only while Paddock runs, so this is best left on.</value>
+  </data>
+  <data name="IconsInPaddocksAreOrdinaryFilesIn" xml:space="preserve">
+    <value>Icons in paddocks are ordinary files in {0} — nothing is ever deleted, </value>
+  </data>
+  <data name="IconsWaitInTheirPaddocksAndAre" xml:space="preserve">
+    <value>Icons wait in their paddocks and are back as soon as Paddock starts again.</value>
+  </data>
+  <data name="Images" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="ImagesScreenshots" xml:space="preserve">
+    <value>Images → Screenshots</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>Inbox</value>
+  </data>
+  <data name="Installers" xml:space="preserve">
+    <value>Installers</value>
+  </data>
+  <data name="InstallersAndPrograms" xml:space="preserve">
+    <value>Installers and programs</value>
+  </data>
+  <data name="InstallersInstallers" xml:space="preserve">
+    <value>Installers → Installers</value>
+  </data>
+  <data name="ItemsThatComeFromThisFolder" xml:space="preserve">
+    <value>Items that come from this folder</value>
+  </data>
+  <data name="ItemsYouDragOutOfAPaddock" xml:space="preserve">
+    <value>Items you drag out of a paddock always stay where you put them.</value>
+  </data>
+  <data name="ItsIconInTheTaskbarSCorner" xml:space="preserve">
+    <value>Its icon in the taskbar's corner has new paddocks, Settings and Exit. </value>
+  </data>
+  <data name="ItsIconsGoBackToTheDesktop" xml:space="preserve">
+    <value>Its icons go back to the desktop</value>
+  </data>
+  <data name="ItsSettingsWereMissingOrDamagedSo" xml:space="preserve">
+    <value>Its settings were missing or damaged, so {0} paddock(s) were rebuilt from their folders.</value>
+  </data>
+  <data name="KeepVisibleWhenHiding" xml:space="preserve">
+    <value>Keep Visible When Hiding</value>
+  </data>
+  <data name="KeyboardShortcut" xml:space="preserve">
+    <value>Keyboard shortcut</value>
+  </data>
+  <data name="KindOfItemIs" xml:space="preserve">
+    <value>Kind of item is</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>Takes effect after restarting Paddock</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="LockPositionAndSize" xml:space="preserve">
+    <value>Lock Position and Size</value>
+  </data>
+  <data name="LockedRightClickToUnlock" xml:space="preserve">
+    <value>Locked — right-click to unlock</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>Match Windows</value>
+  </data>
+  <data name="Media" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Mono" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Mono2" xml:space="preserve">
+    <value>Mono</value>
+  </data>
+  <data name="Move" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Move0DesktopItems" xml:space="preserve">
+    <value>Move {0} desktop items?</value>
+  </data>
+  <data name="Move1DesktopItem" xml:space="preserve">
+    <value>Move 1 desktop item?</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="MoveItemsDetail" xml:space="preserve">
+    <value>Category: {0}. Items: {1}.
+
+Drag them out or close the paddock to return them to the desktop.</value>
+  </data>
+  <data name="MoveItemsIntoPaddock" xml:space="preserve">
+    <value>Move items into “{0}”?</value>
+  </data>
+  <data name="MoveResizeRollUp" xml:space="preserve">
+    <value>Move, resize, roll up</value>
+  </data>
+  <data name="MoveRuleDown" xml:space="preserve">
+    <value>Move rule down</value>
+  </data>
+  <data name="MoveRuleUp" xml:space="preserve">
+    <value>Move rule up</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Moved0ItemSBackToThe" xml:space="preserve">
+    <value>Moved {0} item(s) back to the desktop.</value>
+  </data>
+  <data name="MusicAndVideo" xml:space="preserve">
+    <value>Music and video</value>
+  </data>
+  <data name="NEWPADDOCKS" xml:space="preserve">
+    <value>NEW PADDOCKS</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NameMatches" xml:space="preserve">
+    <value>Name matches</value>
+  </data>
+  <data name="NameMatchesRegex" xml:space="preserve">
+    <value>Name matches regex</value>
+  </data>
+  <data name="NewItemsOnYourDesktopGoStraight" xml:space="preserve">
+    <value>New items on your desktop go straight into a paddock. Rules are checked from the top, and the first one that matches wins.</value>
+  </data>
+  <data name="NewPaddock" xml:space="preserve">
+    <value>New Paddock</value>
+  </data>
+  <data name="NewPaddock2" xml:space="preserve">
+    <value>New Paddock…</value>
+  </data>
+  <data name="NoDesktopItemsInCategory" xml:space="preserve">
+    <value>There are no desktop items in the “{0}” category.</value>
+  </data>
+  <data name="NoIconTint" xml:space="preserve">
+    <value>No icon tint</value>
+  </data>
+  <data name="NoRulesYetAddOneBelowFor" xml:space="preserve">
+    <value>No rules yet. Add one below — for example, PDFs into a Documents paddock.</value>
+  </data>
+  <data name="NoTintIconsInTheirOwnColours" xml:space="preserve">
+    <value>No tint: icons in their own colours</value>
+  </data>
+  <data name="NothingOnTheDesktopMatchesARule" xml:space="preserve">
+    <value>Nothing on the desktop matches a rule right now.</value>
+  </data>
+  <data name="NothingToCollect" xml:space="preserve">
+    <value>Nothing to collect</value>
+  </data>
+  <data name="NothingToOrganize" xml:space="preserve">
+    <value>Nothing to organize</value>
+  </data>
+  <data name="NothingToRestore" xml:space="preserve">
+    <value>Nothing to restore</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OfficeAndDocuments" xml:space="preserve">
+    <value>Office and documents</value>
+  </data>
+  <data name="OnDoubleClick" xml:space="preserve">
+    <value>On double-click</value>
+  </data>
+  <data name="OnHover" xml:space="preserve">
+    <value>On hover</value>
+  </data>
+  <data name="OnHover2" xml:space="preserve">
+    <value>On hover</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="OpenIconsFolder" xml:space="preserve">
+    <value>Open Icons Folder</value>
+  </data>
+  <data name="OpenLog" xml:space="preserve">
+    <value>Open Log</value>
+  </data>
+  <data name="OpenRolledUpPaddocks" xml:space="preserve">
+    <value>Open rolled-up paddocks</value>
+  </data>
+  <data name="OpenSettingsFolder" xml:space="preserve">
+    <value>Open Settings Folder</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> or </value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="OrganizeDesktopNow" xml:space="preserve">
+    <value>Organize Desktop Now</value>
+  </data>
+  <data name="OrganizeNewDesktopItemsAutomatically" xml:space="preserve">
+    <value>Organize new desktop items automatically</value>
+  </data>
+  <data name="PDFsDocuments" xml:space="preserve">
+    <value>PDFs → Documents</value>
+  </data>
+  <data name="PaddockCouldNotPutTheIconsBack" xml:space="preserve">
+    <value>Paddock could not put the icons back: {0}
+
+They are safe in the hidden folder Desktop\.Paddock.</value>
+  </data>
+  <data name="PaddockFoundLostIcons" xml:space="preserve">
+    <value>Paddock found lost icons</value>
+  </data>
+  <data name="PaddockIsRunning" xml:space="preserve">
+    <value>Paddock is running</value>
+  </data>
+  <data name="PaddockKeptStoppingSoItIsNot" xml:space="preserve">
+    <value>Paddock kept stopping, so it is not running now.</value>
+  </data>
+  <data name="PaddockLivesByTheClock" xml:space="preserve">
+    <value>Paddock lives by the clock</value>
+  </data>
+  <data name="PaddockName" xml:space="preserve">
+    <value>Paddock name</value>
+  </data>
+  <data name="PaddockOutline" xml:space="preserve">
+    <value>Paddock outline</value>
+  </data>
+  <data name="PaddockQuickGuide" xml:space="preserve">
+    <value>Paddock Quick Guide</value>
+  </data>
+  <data name="PaddockRebuiltYourPaddocks" xml:space="preserve">
+    <value>Paddock rebuilt your paddocks</value>
+  </data>
+  <data name="PaddockRestarted" xml:space="preserve">
+    <value>Paddock restarted</value>
+  </data>
+  <data name="PaddockSettings" xml:space="preserve">
+    <value>Paddock Settings</value>
+  </data>
+  <data name="PaddockStoppedUnexpectedlyAndHasStartedAgain" xml:space="preserve">
+    <value>Paddock stopped unexpectedly and has started again. Your paddocks are back.</value>
+  </data>
+  <data name="PaddocksLineUpWithEachOtherAnd" xml:space="preserve">
+    <value>Paddocks line up with each other and the screen edges. Hold Alt to place one freely.</value>
+  </data>
+  <data name="PickAColour" xml:space="preserve">
+    <value>Pick a colour</value>
+  </data>
+  <data name="PickAColourFromTheScreen" xml:space="preserve">
+    <value>Pick a colour from the screen</value>
+  </data>
+  <data name="PickATintFromTheScreen" xml:space="preserve">
+    <value>Pick a tint from the screen</value>
+  </data>
+  <data name="PickIconTint" xml:space="preserve">
+    <value>Pick icon tint</value>
+  </data>
+  <data name="PickPaddockColour" xml:space="preserve">
+    <value>Pick paddock colour</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Press0" xml:space="preserve">
+    <value>press {0}</value>
+  </data>
+  <data name="PressAShortcut" xml:space="preserve">
+    <value>Press a shortcut…</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="PutAll0IconsBackOnThe" xml:space="preserve">
+    <value>Put all {0} icons back on the desktop?</value>
+  </data>
+  <data name="PutIconsBackOnTheDesktopAnd" xml:space="preserve">
+    <value>Put icons back on the desktop and exit</value>
+  </data>
+  <data name="PutItIn" xml:space="preserve">
+    <value>put it in</value>
+  </data>
+  <data name="PutTheIconInYourPaddocksBack" xml:space="preserve">
+    <value>Put the icon in your paddocks back on the desktop?</value>
+  </data>
+  <data name="QuickGuide" xml:space="preserve">
+    <value>Quick Guide</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>Recovered</value>
+  </data>
+  <data name="Recovered0" xml:space="preserve">
+    <value>Recovered {0}</value>
+  </data>
+  <data name="RemoveRule" xml:space="preserve">
+    <value>Remove rule</value>
+  </data>
+  <data name="RemoveThisRule" xml:space="preserve">
+    <value>Remove this rule</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="RenameItOrPressF2SortIt" xml:space="preserve">
+    <value>Rename it (or press F2), sort it, lock it in place, give it a colour or frosted glass, and set rules that file new desktop items into it by themselves.</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="RestoreAllIconsToDesktop" xml:space="preserve">
+    <value>Restore All Icons to Desktop…</value>
+  </data>
+  <data name="RightClickAPaddockForEverythingElse" xml:space="preserve">
+    <value>Right-click a paddock for everything else</value>
+  </data>
+  <data name="RightClickThisIconAndChooseNew" xml:space="preserve">
+    <value>Right-click this icon and choose "New Paddock…", then drag an area on the desktop.</value>
+  </data>
+  <data name="RollUp" xml:space="preserve">
+    <value>Roll Up</value>
+  </data>
+  <data name="Rose" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="RuleChoice" xml:space="preserve">
+    <value>Rule choice</value>
+  </data>
+  <data name="RuleEnabled" xml:space="preserve">
+    <value>Rule enabled</value>
+  </data>
+  <data name="RuleValue" xml:space="preserve">
+    <value>Rule value</value>
+  </data>
+  <data name="Rules" xml:space="preserve">
+    <value>Rules…</value>
+  </data>
+  <data name="RulesThatPutNewDesktopItemsIn" xml:space="preserve">
+    <value>Rules that put new desktop items in paddocks</value>
+  </data>
+  <data name="RulesThatPutNewDesktopItemsIn2" xml:space="preserve">
+    <value>Rules that put new desktop items in a paddock by themselves</value>
+  </data>
+  <data name="RulesThatPutNewDesktopItemsInto" xml:space="preserve">
+    <value>Rules that put new desktop items into paddocks by themselves</value>
+  </data>
+  <data name="SHOWANDHIDE" xml:space="preserve">
+    <value>SHOW AND HIDE</value>
+  </data>
+  <data name="Sand" xml:space="preserve">
+    <value>Sand</value>
+  </data>
+  <data name="Screenshots" xml:space="preserve">
+    <value>Screenshots</value>
+  </data>
+  <data name="Serif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="SerifFont" xml:space="preserve">
+    <value>Serif font</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings…</value>
+  </data>
+  <data name="SettingsSaveDescription" xml:space="preserve">
+    <value>Changes are saved automatically</value>
+  </data>
+  <data name="ShortcutToAnAppFor" xml:space="preserve">
+    <value>Shortcut to an app for</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="ShowPaddocks" xml:space="preserve">
+    <value>Show Paddocks</value>
+  </data>
+  <data name="ShowTitleOnHover" xml:space="preserve">
+    <value>Show title on hover</value>
+  </data>
+  <data name="Slate" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="SnapIntoPlace" xml:space="preserve">
+    <value>Snap into place</value>
+  </data>
+  <data name="SoThatNothingIsOutOfSight" xml:space="preserve">
+    <value>
+
+So that nothing is out of sight, it put your {0} icon(s) back on the desktop.</value>
+  </data>
+  <data name="Solid" xml:space="preserve">
+    <value>Solid</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Sort By</value>
+  </data>
+  <data name="Spacing" xml:space="preserve">
+    <value>Spacing</value>
+  </data>
+  <data name="SpacingFormat" xml:space="preserve">
+    <value>{0:F0} px</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="StaysOnScreenWhenYouHideYour" xml:space="preserve">
+    <value>Stays on screen when you hide your paddocks</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SystemFont" xml:space="preserve">
+    <value>System font</value>
+  </data>
+  <data name="TITLE" xml:space="preserve">
+    <value>TITLE</value>
+  </data>
+  <data name="TargetPaddock" xml:space="preserve">
+    <value>Target paddock</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="LostIconsDetail" xml:space="preserve">
+    <value>{0} icon(s) had lost their paddock. They are in "Recovered" — drag them wherever you like.</value>
+  </data>
+  <data name="Text0IconTint" xml:space="preserve">
+    <value>{0} icon tint</value>
+  </data>
+  <data name="Text0IconsAreInYourPaddocksWhile" xml:space="preserve">
+    <value>{0} icons are in your paddocks. While Paddock is closed they are not on the desktop; they are kept safe in {1}.</value>
+  </data>
+  <data name="Text0Into1" xml:space="preserve">
+    <value>•  {0} into "{1}"</value>
+  </data>
+  <data name="Text0IsInUseByAnotherProgram" xml:space="preserve">
+    <value>{0} is in use by another program. Choose a different shortcut.</value>
+  </data>
+  <data name="Text0Of1IconsAreBackOn" xml:space="preserve">
+    <value>{0} of {1} icons are back on the desktop</value>
+  </data>
+  <data name="Text1IconIsInAPaddockWhile" xml:space="preserve">
+    <value>1 icon is in a paddock. While Paddock is closed it is not on the desktop; it is kept safe in {0}.</value>
+  </data>
+  <data name="ThatIsNotARegularExpressionPaddock" xml:space="preserve">
+    <value>That is not a regular expression Paddock can read.</value>
+  </data>
+  <data name="TheGapSnappingKeepsBetweenPaddocks" xml:space="preserve">
+    <value>The gap snapping keeps between paddocks</value>
+  </data>
+  <data name="TheRestCouldNotBeMovedA" xml:space="preserve">
+    <value>The rest could not be moved — a file may be open in another program. They are still in their paddocks; try again in a moment.</value>
+  </data>
+  <data name="TheWallpaperShowsThroughBlurred" xml:space="preserve">
+    <value>The wallpaper shows through, blurred</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="ThereWasNothingToPutBack" xml:space="preserve">
+    <value>There was nothing to put back.</value>
+  </data>
+  <data name="TheyLeaveTheDesktopForThesePaddocks" xml:space="preserve">
+    <value>They leave the desktop for these paddocks, and come back when you drag them out or close the paddock.</value>
+  </data>
+  <data name="ThisRuleIsIncomplete" xml:space="preserve">
+    <value>This rule is incomplete.</value>
+  </data>
+  <data name="TintStrength" xml:space="preserve">
+    <value>Tint strength</value>
+  </data>
+  <data name="ToHideYourPaddocks" xml:space="preserve">
+    <value> to hide your paddocks</value>
+  </data>
+  <data name="Troubleshooting" xml:space="preserve">
+    <value>Troubleshooting</value>
+  </data>
+  <data name="TurnThisRuleOnOrOff" xml:space="preserve">
+    <value>Turn this rule on or off</value>
+  </data>
+  <data name="TypeANameToMatch" xml:space="preserve">
+    <value>Type a name to match.</value>
+  </data>
+  <data name="TypeAtLeastOneFileType" xml:space="preserve">
+    <value>Type at least one file type.</value>
+  </data>
+  <data name="UseTheTrayMenu" xml:space="preserve">
+    <value>use the tray menu</value>
+  </data>
+  <data name="WelcomeToPaddock" xml:space="preserve">
+    <value>Welcome to Paddock</value>
+  </data>
+  <data name="WhatHappenedIsIn0StartPaddock" xml:space="preserve">
+    <value>
+
+What happened is in {0}. Start Paddock again whenever you are ready.</value>
+  </data>
+  <data name="WhatPaddockHasBeenDoingUsefulWhen" xml:space="preserve">
+    <value>What Paddock has been doing — useful when something goes wrong</value>
+  </data>
+  <data name="When" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="WhereTheIconsInYourPaddocksAre" xml:space="preserve">
+    <value>Where the icons in your paddocks are kept</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="YourPaddocksAreEmptyEveryIconIs" xml:space="preserve">
+    <value>Your paddocks are empty: every icon is already on the desktop.</value>
+  </data>
+  <data name="YourPaddocksAreThereAsSoonAs" xml:space="preserve">
+    <value>Your paddocks are there as soon as you sign in</value>
+  </data>
+</root>

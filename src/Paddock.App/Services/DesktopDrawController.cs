@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -98,7 +99,7 @@ internal sealed class DesktopDrawController : IDisposable
         Log.Info($"Desktop right-drag drew {area.X:0},{area.Y:0} {area.Width:0}x{area.Height:0}: " +
                  $"offering a paddock (menu at {cursor.X:0},{cursor.Y:0}).");
 
-        var create = new MenuItem { Header = "Create paddock here", FontWeight = FontWeights.SemiBold };
+        var create = new MenuItem { Header = UiText.Get("CreatePaddockHere"), FontWeight = FontWeights.SemiBold };
         create.Click += (_, _) => _app.Host?.CreatePaddock(area, beginRename: true, collectIconsUnderneath: true);
 
         var menu = new ContextMenu
@@ -111,7 +112,7 @@ internal sealed class DesktopDrawController : IDisposable
 
         menu.Items.Add(create);
         menu.Items.Add(new Separator());
-        menu.Items.Add(new MenuItem { Header = "Cancel" });
+        menu.Items.Add(new MenuItem { Header = UiText.Get("Cancel") });
 
         menu.Closed += (_, _) =>
         {

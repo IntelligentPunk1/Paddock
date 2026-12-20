@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using Paddock.App.Helpers;
 
@@ -27,31 +28,31 @@ public partial class WelcomeWindow : Window
 
         if (!firstRun)
         {
-            Heading.Text = "Quick Guide";
-            Subheading.Text = "Everything Paddock does, on one page.";
+            Heading.Text = UiText.Get("QuickGuide");
+            Subheading.Text = UiText.Get("EverythingPaddockDoesOnOnePage");
         }
 
         // Say what is true on this machine: the shortcut may be changed or off.
         var ways = new List<string>();
         if (settings.DoubleClickToHide)
-            ways.Add("double-click an empty spot on the desktop");
+            ways.Add(UiText.Get("DoubleClickAnEmptySpotOnThe"));
         if (_app.HotkeyActive)
-            ways.Add($"press {settings.QuickHideHotkey}");
-        ways.Add("use the tray menu");
+            ways.Add(UiText.Format("Press0", settings.QuickHideHotkey));
+        ways.Add(UiText.Get("UseTheTrayMenu"));
 
         var how = ways.Count == 1
             ? ways[0]
-            : string.Join(", ", ways.Take(ways.Count - 1)) + " or " + ways[^1];
+            : string.Join(", ", ways.Take(ways.Count - 1)) + UiText.Get("Or") + ways[^1];
 
         HideText.Text = char.ToUpperInvariant(how[0]) + how[1..]
-            + " to hide your paddocks"
-            + (settings.QuickHideDesktopIcons ? " and desktop icons" : "")
-            + ". Do it again to bring them back.";
+            + UiText.Get("ToHideYourPaddocks")
+            + (settings.QuickHideDesktopIcons ? UiText.Get("AndDesktopIcons") : "")
+            + UiText.Get("DoItAgainToBringThemBack");
 
         TrayText.Text =
-            "Its icon in the taskbar's corner has new paddocks, Settings and Exit. "
-            + $"Icons in paddocks are ordinary files in {_app.IconStore.StoreRoot} — nothing is ever deleted, "
-            + "and Restore All Icons to Desktop puts everything back.";
+            UiText.Get("ItsIconInTheTaskbarSCorner")
+            + UiText.Format("IconsInPaddocksAreOrdinaryFilesIn", _app.IconStore.StoreRoot)
+            + UiText.Get("AndRestoreAllIconsToDesktopPuts");
 
         StartupSwitch.IsChecked = settings.StartWithWindows;
 

@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -29,13 +30,13 @@ public partial class AutoOrganizeWindow : Window
 
         foreach (var preset in AutoOrganizeViewModel.Presets)
         {
-            var item = new MenuItem { Header = preset.Label, Tag = preset, ToolTip = $"Creates a \"{preset.PaddockTitle}\" paddock if you have none" };
+            var item = new MenuItem { Header = preset.Label, Tag = preset, ToolTip = UiText.Format("CreatesA0PaddockIfYouHave", preset.PaddockTitle) };
             item.Click += Preset_Click;
             AddRuleMenu.Items.Add(item);
         }
 
         AddRuleMenu.Items.Add(new Separator());
-        var custom = new MenuItem { Header = "Custom rule", FontWeight = FontWeights.SemiBold };
+        var custom = new MenuItem { Header = UiText.Get("CustomRule"), FontWeight = FontWeights.SemiBold };
         custom.Click += (_, _) => _viewModel.AddCustom();
         AddRuleMenu.Items.Add(custom);
 
@@ -108,7 +109,7 @@ public partial class AutoOrganizeWindow : Window
 
         var dialog = new OpenFolderDialog
         {
-            Title = "Items that come from this folder",
+            Title = UiText.Get("ItemsThatComeFromThisFolder"),
             InitialDirectory = System.IO.Directory.Exists(rule.Folder) ? rule.Folder : string.Empty,
         };
 

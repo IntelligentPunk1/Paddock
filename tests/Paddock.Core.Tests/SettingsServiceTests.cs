@@ -29,6 +29,7 @@ public class SettingsServiceTests : IDisposable
 
         Assert.Equal(Paddock.Core.Models.AppSettings.CurrentVersion, service.Settings.Version);
         Assert.Equal("dark", service.Settings.GlobalTheme);
+        Assert.Null(service.Settings.Language);
         Assert.Equal("default", service.Settings.ActiveCorral);
         Assert.True(service.Settings.QuickHideEnabled);
     }
@@ -40,12 +41,14 @@ public class SettingsServiceTests : IDisposable
         var service = new SettingsService(path);
 
         service.Settings.GlobalTheme = "light";
+        service.Settings.Language = "ru";
         service.Settings.QuickHideEnabled = false;
         service.Save();
 
         var reloaded = new SettingsService(path);
 
         Assert.Equal("light", reloaded.Settings.GlobalTheme);
+        Assert.Equal("ru", reloaded.Settings.Language);
         Assert.False(reloaded.Settings.QuickHideEnabled);
     }
 

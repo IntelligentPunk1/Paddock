@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -78,12 +79,12 @@ public class PaddockViewModel : INotifyPropertyChanged
         };
 
         Swatches = Palette.Select(p => new ColorSwatch(p.Name, p.Hex)).ToList();
-        BackgroundPicker = new EyedropperChoice(ColorTarget.Background, "Pick a colour from the screen", "Pick paddock colour");
+        BackgroundPicker = new EyedropperChoice(ColorTarget.Background, UiText.Get("PickAColourFromTheScreen"), UiText.Get("PickPaddockColour"));
         ColorChoices = [.. Swatches, BackgroundPicker];
 
-        TintSwatches = TintPalette.Select(p => new ColorSwatch(p.Name, p.Hex, $"{p.Name} icon tint")).ToList();
+        TintSwatches = TintPalette.Select(p => new ColorSwatch(p.Name, p.Hex, UiText.Format("Text0IconTint", p.Name))).ToList();
         NoTint = new NoTintChoice();
-        TintPicker = new EyedropperChoice(ColorTarget.IconTint, "Pick a tint from the screen", "Pick icon tint");
+        TintPicker = new EyedropperChoice(ColorTarget.IconTint, UiText.Get("PickATintFromTheScreen"), UiText.Get("PickIconTint"));
         TintChoices = [NoTint, .. TintSwatches, TintPicker];
 
         UpdateSwatchSelection();
@@ -251,7 +252,7 @@ public class PaddockViewModel : INotifyPropertyChanged
     }
 
     /// <summary>The menu says what will happen, not what the state is.</summary>
-    public string RollUpMenuText => IsRolledUp ? "Expand" : "Roll Up";
+    public string RollUpMenuText => IsRolledUp ? UiText.Get("Expand") : UiText.Get("RollUp");
 
     public bool ExcludeFromQuickHide
     {
@@ -305,16 +306,16 @@ public class PaddockViewModel : INotifyPropertyChanged
     /// </summary>
     public static readonly IReadOnlyList<(string Name, string Hex)> Palette =
     [
-        ("Graphite", PaddockStyle.DefaultBackgroundColor),
-        ("Slate", "#39404D"),
-        ("Blue", "#1E4F8A"),
-        ("Teal", "#1B6264"),
-        ("Green", "#2D5F3F"),
-        ("Amber", "#8A5A16"),
-        ("Rose", "#8A2F4D"),
-        ("Purple", "#4E3A8A"),
-        ("Sand", "#E9E2D0"),
-        ("Frost", "#F2F2F7"),
+        (UiText.Get("Graphite"), PaddockStyle.DefaultBackgroundColor),
+        (UiText.Get("Slate"), "#39404D"),
+        (UiText.Get("Blue"), "#1E4F8A"),
+        (UiText.Get("Teal"), "#1B6264"),
+        (UiText.Get("Green"), "#2D5F3F"),
+        (UiText.Get("Amber"), "#8A5A16"),
+        (UiText.Get("Rose"), "#8A2F4D"),
+        (UiText.Get("Purple"), "#4E3A8A"),
+        (UiText.Get("Sand"), "#E9E2D0"),
+        (UiText.Get("Frost"), "#F2F2F7"),
     ];
 
     public IReadOnlyList<ColorSwatch> Swatches { get; }
@@ -330,14 +331,14 @@ public class PaddockViewModel : INotifyPropertyChanged
     /// </summary>
     public static readonly IReadOnlyList<(string Name, string Hex)> TintPalette =
     [
-        ("Mono", "#8E8E93"),
-        ("Blue", "#0A84FF"),
-        ("Teal", "#40C8E0"),
-        ("Green", "#30D158"),
-        ("Yellow", "#FFD60A"),
-        ("Orange", "#FF9F0A"),
-        ("Pink", "#FF375F"),
-        ("Purple", "#BF5AF2"),
+        (UiText.Get("Mono"), "#8E8E93"),
+        (UiText.Get("Blue"), "#0A84FF"),
+        (UiText.Get("Teal"), "#40C8E0"),
+        (UiText.Get("Green"), "#30D158"),
+        (UiText.Get("Yellow"), "#FFD60A"),
+        (UiText.Get("Orange"), "#FF9F0A"),
+        (UiText.Get("Pink"), "#FF375F"),
+        (UiText.Get("Purple"), "#BF5AF2"),
     ];
 
     public IReadOnlyList<ColorSwatch> TintSwatches { get; }

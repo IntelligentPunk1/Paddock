@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -51,17 +52,37 @@ public class SettingsViewModel : INotifyPropertyChanged
 
     private AppSettings Settings => _service.Settings;
 
+    public IReadOnlyList<Choice> Languages { get; } =
+    [
+        new("en", "English"),
+        new("ru", "Русский"),
+    ];
+
+    public string Language
+    {
+        get => UiText.ResolveLanguage(Settings.Language);
+        set
+        {
+            if (!UiText.IsSupported(value) || value == Settings.Language)
+                return;
+
+            Settings.Language = value;
+            _service.Save();
+            OnPropertyChanged();
+        }
+    }
+
     public IReadOnlyList<Choice> Themes { get; } =
     [
-        new("dark", "Dark"),
-        new("light", "Light"),
-        new("system", "Match Windows"),
+        new("dark", UiText.Get("Dark")),
+        new("light", UiText.Get("Light")),
+        new("system", UiText.Get("MatchWindows")),
     ];
 
     public IReadOnlyList<Choice> RollUpModes { get; } =
     [
-        new("click", "On double-click"),
-        new("hover", "On hover"),
+        new("click", UiText.Get("OnDoubleClick")),
+        new("hover", UiText.Get("OnHover")),
     ];
 
     public string VersionText => $"Paddock {App.VersionText}";
@@ -111,7 +132,7 @@ public class SettingsViewModel : INotifyPropertyChanged
     }
 
     /// <summary>The shortcut as the button shows it — or the prompt, while a new one is being pressed.</summary>
-    public string HotkeyText => _isRecordingHotkey ? "Press a shortcut…" : Settings.QuickHideHotkey;
+    public string HotkeyText => _isRecordingHotkey ? UiText.Get("PressAShortcut") : Settings.QuickHideHotkey;
 
     public bool IsRecordingHotkey
     {
@@ -130,12 +151,12 @@ public class SettingsViewModel : INotifyPropertyChanged
         get
         {
             if (_isRecordingHotkey)
-                return "Hold Ctrl, Alt or Win and press a key. Esc keeps the current one.";
+                return UiText.Get("HoldCtrlAltOrWinAndPress");
 
             if (Settings.QuickHideEnabled && !_app.HotkeyActive)
-                return $"{Settings.QuickHideHotkey} is in use by another program. Choose a different shortcut.";
+                return UiText.Format("Text0IsInUseByAnotherProgram", Settings.QuickHideHotkey);
 
-            return "Hides and shows your paddocks from any program";
+            return UiText.Get("HidesAndShowsYourPaddocksFromAny");
         }
     }
 

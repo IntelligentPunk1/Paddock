@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -19,7 +20,10 @@ public sealed record ConditionOption(RuleMatchType Type, string Label);
 public sealed record ChoiceOption(string Value, string Label);
 
 /// <summary>A ready-made rule from the Add Rule menu, with the paddock it fills.</summary>
-public sealed record RulePreset(string Label, string PaddockTitle, RuleMatchType Type, string Pattern);
+public sealed record RulePreset(string Label, string PaddockTitleKey, RuleMatchType Type, string Pattern)
+{
+    public string PaddockTitle => UiText.Get(PaddockTitleKey);
+}
 
 /// <summary>
 /// The Auto-Organize window: the rules, top to bottom, and the switch that
@@ -68,13 +72,13 @@ public sealed class AutoOrganizeViewModel : INotifyPropertyChanged
 
     public static IReadOnlyList<RulePreset> Presets { get; } =
     [
-        new("Installers → Installers", "Installers", RuleMatchType.Kind, nameof(DesktopItemCategory.Installers)),
-        new("PDFs → Documents", "Documents", RuleMatchType.Extension, ".pdf"),
-        new("Images → Screenshots", "Screenshots", RuleMatchType.Kind, nameof(DesktopItemCategory.Images)),
-        new("Anything from Downloads → Downloads", "Downloads", RuleMatchType.FromFolder, ""),
-        new("Game shortcuts → Games", "Games", RuleMatchType.AppCategory, nameof(AppCategory.Games)),
-        new("Creative app shortcuts → Creative", "Creative", RuleMatchType.AppCategory, nameof(AppCategory.Creative)),
-        new("Everything else → Inbox", "Inbox", RuleMatchType.Anything, ""),
+        new(UiText.Get("InstallersInstallers"), "Installers", RuleMatchType.Kind, nameof(DesktopItemCategory.Installers)),
+        new(UiText.Get("PDFsDocuments"), "Documents", RuleMatchType.Extension, ".pdf"),
+        new(UiText.Get("ImagesScreenshots"), "Screenshots", RuleMatchType.Kind, nameof(DesktopItemCategory.Images)),
+        new(UiText.Get("AnythingFromDownloadsDownloads"), "Downloads", RuleMatchType.FromFolder, ""),
+        new(UiText.Get("GameShortcutsGames"), "Games", RuleMatchType.AppCategory, nameof(AppCategory.Games)),
+        new(UiText.Get("CreativeAppShortcutsCreative"), "Creative", RuleMatchType.AppCategory, nameof(AppCategory.Creative)),
+        new(UiText.Get("EverythingElseInbox"), "Inbox", RuleMatchType.Anything, ""),
     ];
 
     /// <summary>Re-reads the paddocks (they can be created, renamed or closed while the window is open).</summary>
@@ -94,8 +98,10 @@ public sealed class AutoOrganizeViewModel : INotifyPropertyChanged
     /// </summary>
     public RuleViewModel AddPreset(RulePreset preset)
     {
-        var target = _app.PaddockManager.GetPaddocks()
-                         .FirstOrDefault(p => string.Equals(p.Title.Trim(), preset.PaddockTitle, StringComparison.OrdinalIgnoreCase))
+        var paddocks = _app.PaddockManager.GetPaddocks();
+        var alternateTitle = UiText.Get(preset.PaddockTitleKey, UiText.Language == "ru" ? "en" : "ru");
+        var target = paddocks.FirstOrDefault(p => string.Equals(p.Title.Trim(), preset.PaddockTitle, StringComparison.OrdinalIgnoreCase))
+                     ?? paddocks.FirstOrDefault(p => string.Equals(p.Title.Trim(), alternateTitle, StringComparison.OrdinalIgnoreCase))
                      ?? _app.Host?.CreateNamedPaddock(preset.PaddockTitle);
 
         RefreshPaddocks();
@@ -182,37 +188,37 @@ public sealed class RuleViewModel : INotifyPropertyChanged
 
     public static IReadOnlyList<ConditionOption> Conditions { get; } =
     [
-        new(RuleMatchType.Extension, "File type is"),
-        new(RuleMatchType.Kind, "Kind of item is"),
-        new(RuleMatchType.NameGlob, "Name matches"),
-        new(RuleMatchType.NameRegex, "Name matches regex"),
-        new(RuleMatchType.AppCategory, "Shortcut to an app for"),
-        new(RuleMatchType.Downloaded, "Downloaded from the internet"),
-        new(RuleMatchType.FromFolder, "Came from the folder"),
-        new(RuleMatchType.Anything, "Anything else"),
+        new(RuleMatchType.Extension, UiText.Get("FileTypeIs")),
+        new(RuleMatchType.Kind, UiText.Get("KindOfItemIs")),
+        new(RuleMatchType.NameGlob, UiText.Get("NameMatches")),
+        new(RuleMatchType.NameRegex, UiText.Get("NameMatchesRegex")),
+        new(RuleMatchType.AppCategory, UiText.Get("ShortcutToAnAppFor")),
+        new(RuleMatchType.Downloaded, UiText.Get("DownloadedFromTheInternet")),
+        new(RuleMatchType.FromFolder, UiText.Get("CameFromTheFolder")),
+        new(RuleMatchType.Anything, UiText.Get("AnythingElse")),
     ];
 
     private static readonly IReadOnlyList<ChoiceOption> Kinds =
     [
-        new(nameof(DesktopItemCategory.Documents), "Documents"),
-        new(nameof(DesktopItemCategory.Images), "Images"),
-        new(nameof(DesktopItemCategory.Media), "Music and video"),
-        new(nameof(DesktopItemCategory.Archives), "Archives"),
-        new(nameof(DesktopItemCategory.Installers), "Installers and programs"),
-        new(nameof(DesktopItemCategory.Shortcuts), "Shortcuts"),
-        new(nameof(DesktopItemCategory.Folders), "Folders"),
-        new(nameof(DesktopItemCategory.Other), "Any other file"),
+        new(nameof(DesktopItemCategory.Documents), UiText.Get("Documents")),
+        new(nameof(DesktopItemCategory.Images), UiText.Get("Images")),
+        new(nameof(DesktopItemCategory.Media), UiText.Get("MusicAndVideo")),
+        new(nameof(DesktopItemCategory.Archives), UiText.Get("Archives")),
+        new(nameof(DesktopItemCategory.Installers), UiText.Get("InstallersAndPrograms")),
+        new(nameof(DesktopItemCategory.Shortcuts), UiText.Get("Shortcuts")),
+        new(nameof(DesktopItemCategory.Folders), UiText.Get("Folders")),
+        new(nameof(DesktopItemCategory.Other), UiText.Get("AnyOtherFile")),
     ];
 
     private static readonly IReadOnlyList<ChoiceOption> Apps =
     [
-        new(nameof(AppCategory.Games), "Games"),
-        new(nameof(AppCategory.Creative), "Creative work"),
-        new(nameof(AppCategory.Development), "Development"),
-        new(nameof(AppCategory.Office), "Office and documents"),
-        new(nameof(AppCategory.Internet), "Browsers and the web"),
-        new(nameof(AppCategory.Communication), "Chat and calls"),
-        new(nameof(AppCategory.Media), "Music and video"),
+        new(nameof(AppCategory.Games), UiText.Get("Games")),
+        new(nameof(AppCategory.Creative), UiText.Get("CreativeWork")),
+        new(nameof(AppCategory.Development), UiText.Get("Development")),
+        new(nameof(AppCategory.Office), UiText.Get("OfficeAndDocuments")),
+        new(nameof(AppCategory.Internet), UiText.Get("BrowsersAndTheWeb")),
+        new(nameof(AppCategory.Communication), UiText.Get("ChatAndCalls")),
+        new(nameof(AppCategory.Media), UiText.Get("MusicAndVideo")),
     ];
 
     public AutoSortRule Model => _rule;
@@ -266,9 +272,9 @@ public sealed class RuleViewModel : INotifyPropertyChanged
 
     public string Hint => _rule.MatchType switch
     {
-        RuleMatchType.Extension => "e.g. .pdf, .docx",
-        RuleMatchType.NameGlob => "e.g. Screenshot*; Scan *",
-        RuleMatchType.NameRegex => @"e.g. ^IMG_\d+",
+        RuleMatchType.Extension => UiText.Get("EGPdfDocx"),
+        RuleMatchType.NameGlob => UiText.Get("EGScreenshotScan"),
+        RuleMatchType.NameRegex => UiText.Get("EGIMGD"),
         _ => string.Empty,
     };
 
@@ -348,18 +354,18 @@ public sealed class RuleViewModel : INotifyPropertyChanged
         get
         {
             if (!_owner.Paddocks.Any(p => p.Id == _rule.TargetPaddockId))
-                return "Choose a paddock for it to fill.";
+                return UiText.Get("ChooseAPaddockForItToFill");
 
             if (AutoSortRules.IsValid(_rule))
                 return null;
 
             return _rule.MatchType switch
             {
-                RuleMatchType.Extension => "Type at least one file type.",
-                RuleMatchType.NameGlob => "Type a name to match.",
-                RuleMatchType.NameRegex => "That is not a regular expression Paddock can read.",
-                RuleMatchType.FromFolder => "Choose a folder.",
-                _ => "This rule is incomplete.",
+                RuleMatchType.Extension => UiText.Get("TypeAtLeastOneFileType"),
+                RuleMatchType.NameGlob => UiText.Get("TypeANameToMatch"),
+                RuleMatchType.NameRegex => UiText.Get("ThatIsNotARegularExpressionPaddock"),
+                RuleMatchType.FromFolder => UiText.Get("ChooseAFolder"),
+                _ => UiText.Get("ThisRuleIsIncomplete"),
             };
         }
     }

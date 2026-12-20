@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -883,28 +884,26 @@ public partial class PaddockControl : UserControl
     /// </summary>
     private void ContextMenu_FillFromDesktop(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuItem { Tag: string tag }
+        if (sender is not MenuItem { Tag: string tag, Header: string categoryLabel }
             || !Enum.TryParse<DesktopItemCategory>(tag, out var category))
         {
             return;
         }
 
         var items = DesktopItemFilter.Filter(CurrentApp.DesktopIconService.GetDesktopItems(), category);
-        var description = DesktopItemFilter.Describe(category);
 
         if (items.Count == 0)
         {
             MessageDialog.Inform(
-                "Nothing to collect",
-                $"There are no {description} on the desktop.");
+                UiText.Get("NothingToCollect"),
+                UiText.Format("NoDesktopItemsInCategory", categoryLabel));
             return;
         }
 
         var confirmed = MessageDialog.Confirm(
-            $"Move {items.Count} {description} into \"{ViewModel.Title}\"?",
-            "They leave the desktop for this paddock, and go back to the desktop " +
-            "when you drag them out or close the paddock.",
-            confirm: "Move");
+            UiText.Format("MoveItemsIntoPaddock", ViewModel.Title),
+            UiText.Format("MoveItemsDetail", categoryLabel, items.Count),
+            confirm: UiText.Get("Move"));
 
         if (!confirmed)
             return;

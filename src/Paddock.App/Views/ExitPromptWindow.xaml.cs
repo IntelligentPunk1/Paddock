@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using Paddock.App.Helpers;
 
@@ -28,8 +29,8 @@ public partial class ExitPromptWindow : Window
         WindowTheme.Follow(this);
 
         Message.Text = iconCount == 1
-            ? $"1 icon is in a paddock. While Paddock is closed it is not on the desktop; it is kept safe in {storeFolder}."
-            : $"{iconCount} icons are in your paddocks. While Paddock is closed they are not on the desktop; they are kept safe in {storeFolder}.";
+            ? UiText.Format("Text1IconIsInAPaddockWhile", storeFolder)
+            : UiText.Format("Text0IconsAreInYourPaddocksWhile", iconCount, storeFolder);
 
         Loaded += (_, _) =>
         {

@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Diagnostics;
 using System.Globalization;
 using Paddock.Core.Services;
@@ -225,9 +226,9 @@ public static class CrashWatchdog
 
         NativeMethods.MessageBoxW(
             IntPtr.Zero,
-            "Paddock kept stopping, so it is not running now." +
-            (restored > 0 ? $"\n\nSo that nothing is out of sight, it put your {restored} icon(s) back on the desktop." : string.Empty) +
-            $"\n\nWhat happened is in {AppPaths.LogFile}. Start Paddock again whenever you are ready.",
+            UiText.Get("PaddockKeptStoppingSoItIsNot") +
+            (restored > 0 ? UiText.Format("SoThatNothingIsOutOfSight", restored) : string.Empty) +
+            UiText.Format("WhatHappenedIsIn0StartPaddock", AppPaths.LogFile),
             "Paddock",
             NativeMethods.MB_ICONWARNING | NativeMethods.MB_SETFOREGROUND | NativeMethods.MB_TOPMOST);
     }

@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using Paddock.App.Views;
 using Paddock.Core.Models;
@@ -119,19 +120,19 @@ internal sealed class AutoOrganizeController : IDisposable
 
         if (plan.Count == 0)
         {
-            MessageDialog.Inform("Nothing to organize", "Nothing on the desktop matches a rule right now.", owner);
+            MessageDialog.Inform(UiText.Get("NothingToOrganize"), UiText.Get("NothingOnTheDesktopMatchesARule"), owner);
             return;
         }
 
         var lines = plan
             .GroupBy(p => p.Rule.TargetPaddockId)
-            .Select(g => $"•  {g.Count()} into \"{_app.PaddockManager.GetPaddock(g.Key)?.Title}\"");
+            .Select(g => UiText.Format("Text0Into1", g.Count(), _app.PaddockManager.GetPaddock(g.Key)?.Title));
 
         var confirmed = MessageDialog.Confirm(
-            plan.Count == 1 ? "Move 1 desktop item?" : $"Move {plan.Count} desktop items?",
+            plan.Count == 1 ? UiText.Get("Move1DesktopItem") : UiText.Format("Move0DesktopItems", plan.Count),
             $"{string.Join("\n", lines)}\n\n" +
-            "They leave the desktop for these paddocks, and come back when you drag them out or close the paddock.",
-            confirm: "Move",
+            UiText.Get("TheyLeaveTheDesktopForThesePaddocks"),
+            confirm: UiText.Get("Move"),
             owner: owner);
 
         if (confirmed)

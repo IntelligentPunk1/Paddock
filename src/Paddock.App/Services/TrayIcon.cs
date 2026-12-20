@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -44,13 +45,13 @@ internal sealed class TrayIcon : IDisposable
     {
         _commands = commands;
 
-        _toggle = Item("Hide Paddocks", commands.TogglePaddocks);
+        _toggle = Item(UiText.Get("HidePaddocks"), commands.TogglePaddocks);
 
-        var more = new ToolStripMenuItem("Troubleshooting");
-        more.DropDownItems.Add(Item("Open Icons Folder", commands.OpenIconsFolder,
-            "Where the icons in your paddocks are kept"));
-        more.DropDownItems.Add(Item("Open Settings Folder", commands.OpenDataFolder));
-        more.DropDownItems.Add(Item("Open Log", commands.OpenLog));
+        var more = new ToolStripMenuItem(UiText.Get("Troubleshooting"));
+        more.DropDownItems.Add(Item(UiText.Get("OpenIconsFolder"), commands.OpenIconsFolder,
+            UiText.Get("WhereTheIconsInYourPaddocksAre")));
+        more.DropDownItems.Add(Item(UiText.Get("OpenSettingsFolder"), commands.OpenDataFolder));
+        more.DropDownItems.Add(Item(UiText.Get("OpenLog"), commands.OpenLog));
 
         _menu = new ContextMenuStrip
         {
@@ -62,17 +63,17 @@ internal sealed class TrayIcon : IDisposable
 
         _menu.Items.AddRange(
         [
-            Item("New Paddock…", commands.NewPaddock, "Draw a new paddock on the desktop"),
+            Item(UiText.Get("NewPaddock2"), commands.NewPaddock, UiText.Get("DrawANewPaddockOnTheDesktop")),
             _toggle,
             new ToolStripSeparator(),
-            Item("Auto-Organize…", commands.OpenAutoOrganize, "Rules that put new desktop items in paddocks"),
-            Item("Restore All Icons to Desktop…", commands.RestoreAllIcons, "Empties every paddock; the paddocks stay"),
+            Item(UiText.Get("AutoOrganize"), commands.OpenAutoOrganize, UiText.Get("RulesThatPutNewDesktopItemsIn")),
+            Item(UiText.Get("RestoreAllIconsToDesktop"), commands.RestoreAllIcons, UiText.Get("EmptiesEveryPaddockThePaddocksStay")),
             new ToolStripSeparator(),
-            Item("Settings…", commands.OpenSettings),
-            Item("Quick Guide", commands.OpenQuickGuide, "How to use Paddock"),
+            Item(UiText.Get("Settings"), commands.OpenSettings),
+            Item(UiText.Get("QuickGuide"), commands.OpenQuickGuide, UiText.Get("HowToUsePaddock")),
             more,
             new ToolStripSeparator(),
-            Item("Exit", commands.Exit),
+            Item(UiText.Get("Exit"), commands.Exit),
         ]);
 
         _menu.Opening += (_, _) => RefreshToggle();
@@ -119,9 +120,9 @@ internal sealed class TrayIcon : IDisposable
     /// <summary>The menu says what the item will do now, and which key does the same.</summary>
     private void RefreshToggle()
     {
-        _toggle.Text = _commands.PaddocksHidden ? "Show Paddocks" : "Hide Paddocks";
+        _toggle.Text = _commands.PaddocksHidden ? UiText.Get("ShowPaddocks") : UiText.Get("HidePaddocks");
         _toggle.ShortcutKeyDisplayString = _commands.ToggleHotkey;
-        _toggle.ToolTipText = "Double-clicking this icon, or an empty spot on the desktop, does the same";
+        _toggle.ToolTipText = UiText.Get("DoubleClickingThisIconOrAnEmpty");
     }
 
     private static ToolStripMenuItem Item(string text, Action onClick, string? toolTip = null)

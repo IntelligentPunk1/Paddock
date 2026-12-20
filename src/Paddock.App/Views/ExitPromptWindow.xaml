@@ -1,7 +1,8 @@
 <Window x:Class="Paddock.App.Views.ExitPromptWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:loc="clr-namespace:Paddock.App.Localization"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Exit Paddock"
+        Title="{loc:Text ExitPaddock}"
         Style="{StaticResource AppWindow}"
         Width="420"
         SizeToContent="Height"
@@ -60,7 +61,7 @@
     </Window.Resources>
 
     <StackPanel Margin="24,20,24,16">
-        <TextBlock Text="Exit Paddock?" Style="{StaticResource WindowTitle}" FontSize="20" />
+        <TextBlock Text="{loc:Text ExitPaddock2}" Style="{StaticResource WindowTitle}" FontSize="20" />
 
         <TextBlock x:Name="Message"
                    Style="{StaticResource WindowSubtitle}"
@@ -70,26 +71,26 @@
         <Button x:Name="KeepButton"
                 Style="{StaticResource ChoiceButton}"
                 IsDefault="True"
-                AutomationProperties.Name="Exit"
+                AutomationProperties.Name="{loc:Text Exit2}"
                 Click="Keep_Click">
             <StackPanel>
-                <TextBlock Text="Exit" Style="{StaticResource ChoiceTitle}" />
-                <TextBlock Text="Icons wait in their paddocks and are back as soon as Paddock starts again."
+                <TextBlock Text="{loc:Text Exit2}" Style="{StaticResource ChoiceTitle}" />
+                <TextBlock Text="{loc:Text IconsWaitInTheirPaddocksAndAre}"
                            Style="{StaticResource ChoiceDetail}" />
             </StackPanel>
         </Button>
 
         <Button Style="{StaticResource ChoiceButton}"
-                AutomationProperties.Name="Put icons back on the desktop and exit"
+                AutomationProperties.Name="{loc:Text PutIconsBackOnTheDesktopAnd}"
                 Click="Restore_Click">
             <StackPanel>
-                <TextBlock Text="Put icons back on the desktop and exit" Style="{StaticResource ChoiceTitle}" />
-                <TextBlock Text="Every icon returns to the desktop. Your paddocks stay, but empty."
+                <TextBlock Text="{loc:Text PutIconsBackOnTheDesktopAnd}" Style="{StaticResource ChoiceTitle}" />
+                <TextBlock Text="{loc:Text EveryIconReturnsToTheDesktopYour}"
                            Style="{StaticResource ChoiceDetail}" />
             </StackPanel>
         </Button>
 
-        <Button Content="Cancel"
+        <Button Content="{loc:Text Cancel}"
                 Style="{StaticResource PlainButton}"
                 IsCancel="True"
                 HorizontalAlignment="Right"

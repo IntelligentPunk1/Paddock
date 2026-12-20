@@ -1,3 +1,4 @@
+using Paddock.Core.Localization;
 using System.Windows;
 using Microsoft.Win32;
 using Paddock.App.Services;
@@ -95,6 +96,7 @@ public partial class App : Application, ITrayCommands
 
         // Services
         Settings = new SettingsService();
+        UiText.Initialize(Settings.Settings.Language);
         DesktopIconService = new DesktopIconService();
         IconStore = DesktopIconService.CreateIconStore();
         PaddockManager = new PaddockManager(Settings, IconStore, DesktopIconService.CreateSharedDesktopRemover(_supervision.Waits));
@@ -117,7 +119,7 @@ public partial class App : Application, ITrayCommands
         if (restarts > 0)
         {
             Log.Info($"Paddock was restarted after a crash (restart {restarts}).");
-            Notify("Paddock restarted", "Paddock stopped unexpectedly and has started again. Your paddocks are back.");
+            Notify(UiText.Get("PaddockRestarted"), UiText.Get("PaddockStoppedUnexpectedlyAndHasStartedAgain"));
         }
 
         Host = new PaddockHost(this);
@@ -336,10 +338,10 @@ public partial class App : Application, ITrayCommands
     /// </summary>
     private void ShowNoPaddocksHint()
         => Notify(
-            "Paddock is running",
+            UiText.Get("PaddockIsRunning"),
             Settings.Settings.DrawOnDesktop
-                ? "Hold the right mouse button on an empty part of the desktop and drag out an area."
-                : "Right-click this icon and choose \"New Paddock…\", then drag an area on the desktop.");
+                ? UiText.Get("HoldTheRightMouseButtonOnAn")
+                : UiText.Get("RightClickThisIconAndChooseNew"));
 
     /// <summary>
     /// Registers the quick-hide hotkey as Settings say — or lets go of it.
@@ -416,14 +418,14 @@ public partial class App : Application, ITrayCommands
 
         if (held == 0)
         {
-            Views.MessageDialog.Inform("Nothing to restore", "Your paddocks are empty: every icon is already on the desktop.");
+            Views.MessageDialog.Inform(UiText.Get("NothingToRestore"), UiText.Get("YourPaddocksAreEmptyEveryIconIs"));
             return;
         }
 
         var confirmed = Views.MessageDialog.Confirm(
-            held == 1 ? "Put the icon in your paddocks back on the desktop?" : $"Put all {held} icons back on the desktop?",
-            "Every paddock is emptied. The paddocks themselves stay where they are.",
-            confirm: "Restore");
+            held == 1 ? UiText.Get("PutTheIconInYourPaddocksBack") : UiText.Format("PutAll0IconsBackOnThe", held),
+            UiText.Get("EveryPaddockIsEmptiedThePaddocksThemselves"),
+            confirm: UiText.Get("Restore"));
 
         if (!confirmed)
             return;
@@ -434,8 +436,8 @@ public partial class App : Application, ITrayCommands
         if (restored < held)
         {
             Views.MessageDialog.Inform(
-                $"{restored} of {held} icons are back on the desktop",
-                "The rest could not be moved — a file may be open in another program. They are still in their paddocks; try again in a moment.");
+                UiText.Format("Text0Of1IconsAreBackOn", restored, held),
+                UiText.Get("TheRestCouldNotBeMovedA"));
         }
     }
 

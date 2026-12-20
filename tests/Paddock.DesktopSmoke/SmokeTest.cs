@@ -145,6 +145,7 @@ internal sealed class SmokeTest
         File.WriteAllText(SettingsFile, $$"""
             {
               "startWithWindows": false,
+              "language": "en",
               "rollUpExpandMode": "hover",
               "autoSortRules": [
                 { "matchType": "nameGlob", "pattern": "Smoke Routed*", "targetPaddockId": "{{PaddockId}}" }
