@@ -41,6 +41,17 @@ public class AppSettings
     /// <summary>New paddocks start as frosted glass.</summary>
     public bool DefaultFrostedGlass { get; set; }
 
+    public PaddockStyle? DefaultPaddockStyle { get; set; }
+    public TitleVisibility DefaultPaddockTitleVisibility { get; set; } = TitleVisibility.Always;
+
+    public PaddockStyle CreatePaddockStyle()
+        => DefaultPaddockStyle?.Copy() ?? new PaddockStyle
+        {
+            Opacity = DefaultOpacity,
+            CornerRadius = DefaultCornerRadius,
+            FrostedGlass = DefaultFrostedGlass,
+        };
+
     /// <summary>
     /// How a rolled-up paddock opens: "click" (double-click its title) or
     /// "hover" (it also opens while the pointer rests on it, and closes again

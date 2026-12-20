@@ -43,6 +43,8 @@ public class PaddockStyle
     public double IconTintStrength { get; set; } = DefaultIconTintStrength;
 
     public const double DefaultIconTintStrength = 0.8;
+
+    internal PaddockStyle Copy() => (PaddockStyle)MemberwiseClone();
 }
 
 public enum IconSize

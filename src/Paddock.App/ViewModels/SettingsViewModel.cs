@@ -35,6 +35,18 @@ public class SettingsViewModel : INotifyPropertyChanged
 
         _saveSoon = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
         _saveSoon.Tick += (_, _) => SaveNow();
+
+        var defaults = new PaddockModel
+        {
+            Style = Settings.CreatePaddockStyle(),
+            TitleVisibility = Settings.DefaultPaddockTitleVisibility,
+        };
+        NewPaddockAppearance = new PaddockViewModel(defaults, app.PaddockManager, () =>
+        {
+            Settings.DefaultPaddockStyle = defaults.Style;
+            Settings.DefaultPaddockTitleVisibility = defaults.TitleVisibility;
+            SaveSoon();
+        });
     }
 
     private AppSettings Settings => _service.Settings;
@@ -227,23 +239,7 @@ public class SettingsViewModel : INotifyPropertyChanged
 
     // --- New paddocks ---
 
-    public bool DefaultFrostedGlass
-    {
-        get => Settings.DefaultFrostedGlass;
-        set { Settings.DefaultFrostedGlass = value; SaveNow(); OnPropertyChanged(); }
-    }
-
-    public double DefaultOpacity
-    {
-        get => Settings.DefaultOpacity;
-        set { Settings.DefaultOpacity = Math.Round(value, 2); SaveSoon(); OnPropertyChanged(); }
-    }
-
-    public double DefaultCornerRadius
-    {
-        get => Settings.DefaultCornerRadius;
-        set { Settings.DefaultCornerRadius = Math.Round(value); SaveSoon(); OnPropertyChanged(); }
-    }
+    public PaddockViewModel NewPaddockAppearance { get; }
 
     /// <summary>Writes anything still waiting — call when the window closes.</summary>
     public void Flush()

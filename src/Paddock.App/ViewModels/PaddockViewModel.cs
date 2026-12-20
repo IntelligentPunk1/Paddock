@@ -19,6 +19,7 @@ public class PaddockViewModel : INotifyPropertyChanged
 
     private readonly PaddockModel _model;
     private readonly PaddockManager _manager;
+    private readonly Action? _saveAppearance;
     private bool _isRenaming;
     private bool _isPeeking;
     private string _renameText;
@@ -62,10 +63,11 @@ public class PaddockViewModel : INotifyPropertyChanged
     /// <summary>Items just arrived (an auto-organize rule sent them): show where they went.</summary>
     public event Action? ArrivalHighlightRequested;
 
-    public PaddockViewModel(PaddockModel model, PaddockManager manager)
+    public PaddockViewModel(PaddockModel model, PaddockManager manager, Action? saveAppearance = null)
     {
         _model = model;
         _manager = manager;
+        _saveAppearance = saveAppearance;
         _renameText = model.Title;
 
         _saveSoon = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
@@ -127,7 +129,10 @@ public class PaddockViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(IsTitleAlwaysVisible));
             OnPropertyChanged(nameof(IsTitleHoverVisible));
             OnPropertyChanged(nameof(IsTitleHidden));
-            _manager.SaveLayout();
+            if (_saveAppearance is { } saveAppearance)
+                saveAppearance();
+            else
+                _manager.SaveLayout();
         }
     }
 
@@ -603,6 +608,12 @@ public class PaddockViewModel : INotifyPropertyChanged
 
         foreach (var name in AppearanceProperties)
             OnPropertyChanged(name);
+
+        if (_saveAppearance is { } saveAppearance)
+        {
+            saveAppearance();
+            return;
+        }
 
         _saveSoon.Stop();
         _saveSoon.Start();

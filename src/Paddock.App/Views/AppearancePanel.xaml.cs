@@ -15,16 +15,25 @@ namespace Paddock.App.Views;
 /// </summary>
 public partial class AppearancePanel : UserControl
 {
+    public static readonly DependencyProperty IsEmbeddedProperty = DependencyProperty.Register(
+        nameof(IsEmbedded), typeof(bool), typeof(AppearancePanel), new PropertyMetadata(false));
+
+    public bool IsEmbedded
+    {
+        get => (bool)GetValue(IsEmbeddedProperty);
+        set => SetValue(IsEmbeddedProperty, value);
+    }
+
     public AppearancePanel()
     {
         InitializeComponent();
 
         PreviewKeyDown += (_, e) =>
         {
-            if (e.Key != Key.Escape)
+            if (e.Key != Key.Escape || Parent is not Popup popup)
                 return;
 
-            Close();
+            popup.IsOpen = false;
             e.Handled = true;
         };
     }
@@ -89,9 +98,4 @@ public partial class AppearancePanel : UserControl
 
     private void Reset_Click(object sender, RoutedEventArgs e) => ViewModel?.ResetAppearance();
 
-    private void Close()
-    {
-        if (Parent is Popup popup)
-            popup.IsOpen = false;
-    }
 }

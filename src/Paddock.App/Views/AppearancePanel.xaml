@@ -1,4 +1,5 @@
 <UserControl x:Class="Paddock.App.Views.AppearancePanel"
+             x:Name="Panel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:Paddock.App.ViewModels"
@@ -158,14 +159,22 @@
     </UserControl.Resources>
 
     <!-- The margin leaves room for the shadow inside the transparent popup. -->
-    <Border Width="272"
-            Background="{DynamicResource MenuBackground}"
+    <Border Background="{DynamicResource MenuBackground}"
             BorderBrush="{DynamicResource MenuBorder}"
             BorderThickness="1"
             CornerRadius="14"
-            Padding="18,14,18,16"
-            Margin="6,2,14,14"
-            Effect="{StaticResource PopupShadow}">
+            Padding="18,14,18,16">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsEmbedded, ElementName=Panel}" Value="False">
+                        <Setter Property="Width" Value="272" />
+                        <Setter Property="Margin" Value="6,2,14,14" />
+                        <Setter Property="Effect" Value="{StaticResource PopupShadow}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
         <StackPanel>
             <Grid>
                 <TextBlock Text="Appearance" FontSize="15" FontWeight="SemiBold" />

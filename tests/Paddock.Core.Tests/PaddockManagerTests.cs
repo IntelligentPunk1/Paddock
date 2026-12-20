@@ -53,6 +53,48 @@ public class PaddockManagerTests : IDisposable
     }
 
     [Fact]
+    public void CreatePaddock_UsesSavedAppearanceWithoutSharingIt()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"paddock_test_{Guid.NewGuid():N}.json");
+        _tempFiles.Add(path);
+        var settings = new SettingsService(path);
+        var manager = new PaddockManager(settings);
+        var existing = manager.CreatePaddock("Existing", 0, 0, 300, 250);
+
+        settings.Settings.DefaultPaddockStyle = new PaddockStyle
+        {
+            BackgroundColor = "#204080",
+            Opacity = 0.15,
+            FrostedGlass = true,
+            IconTint = "#FFCC00",
+            IconTintStrength = 0.45,
+            IconSize = IconSize.Large,
+            Font = PaddockFont.Mono,
+        };
+        settings.Settings.DefaultPaddockTitleVisibility = TitleVisibility.Hidden;
+        settings.Save();
+
+        var reloaded = new SettingsService(path);
+        manager = new PaddockManager(reloaded);
+        var first = manager.CreatePaddock("First", 0, 0, 300, 250);
+        first.Style.Opacity = 0.7;
+        first.TitleVisibility = TitleVisibility.Hover;
+        var second = manager.CreatePaddock("Second", 400, 0, 300, 250);
+
+        Assert.Equal("#204080", second.Style.BackgroundColor);
+        Assert.Equal(0.15, second.Style.Opacity);
+        Assert.True(second.Style.FrostedGlass);
+        Assert.Equal("#FFCC00", second.Style.IconTint);
+        Assert.Equal(0.45, second.Style.IconTintStrength);
+        Assert.Equal(IconSize.Large, second.Style.IconSize);
+        Assert.Equal(PaddockFont.Mono, second.Style.Font);
+        Assert.Equal(TitleVisibility.Hidden, second.TitleVisibility);
+        Assert.NotSame(first.Style, second.Style);
+        Assert.NotSame(reloaded.Settings.DefaultPaddockStyle, second.Style);
+        Assert.Equal(0.88, manager.GetPaddocks().Single(p => p.Id == existing.Id).Style.Opacity);
+    }
+
+    [Fact]
     public void DeletePaddock_RemovesFromList()
     {
         var manager = CreateManager();

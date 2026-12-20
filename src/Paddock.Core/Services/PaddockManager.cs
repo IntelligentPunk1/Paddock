@@ -96,12 +96,8 @@ public class PaddockManager
             Y = y,
             Width = width,
             Height = height,
-            Style = new PaddockStyle
-            {
-                Opacity = settings.DefaultOpacity,
-                CornerRadius = settings.DefaultCornerRadius,
-                FrostedGlass = settings.DefaultFrostedGlass,
-            }
+            Style = settings.CreatePaddockStyle(),
+            TitleVisibility = settings.DefaultPaddockTitleVisibility,
         };
 
         _settingsService.GetActiveCorral().Paddocks.Add(paddock);
