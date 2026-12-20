@@ -113,12 +113,15 @@ public sealed class ShellHookService : IDisposable
         _paddockWindows.Add(windowHandle);
 
         var exStyle = (long)NativeMethods.GetWindowLongPtr(windowHandle, NativeMethods.GWL_EXSTYLE);
-        if ((exStyle & NativeMethods.WS_EX_TOOLWINDOW) == 0)
+        // WPF sets WS_EX_APPWINDOW for ShowInTaskbar. Clear it so the shell
+        // sees only the tool-window style when deciding taskbar eligibility.
+        var desktopExStyle = (exStyle | NativeMethods.WS_EX_TOOLWINDOW) & ~NativeMethods.WS_EX_APPWINDOW;
+        if (desktopExStyle != exStyle)
         {
             NativeMethods.SetWindowLongPtr(
                 windowHandle,
                 NativeMethods.GWL_EXSTYLE,
-                (IntPtr)(exStyle | NativeMethods.WS_EX_TOOLWINDOW));
+                (IntPtr)desktopExStyle);
         }
 
         if (IsPinned(windowHandle))

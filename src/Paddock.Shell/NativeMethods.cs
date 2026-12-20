@@ -141,6 +141,7 @@ internal static partial class NativeMethods
     // -- Extended window styles --
 
     internal const int GWL_EXSTYLE = -20;
+    internal const int WS_EX_APPWINDOW = 0x00040000;
     internal const int WS_EX_TOOLWINDOW = 0x00000080;
     internal const int WS_EX_TOPMOST = 0x00000008;
 
