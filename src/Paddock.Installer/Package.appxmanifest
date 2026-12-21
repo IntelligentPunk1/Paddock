@@ -11,8 +11,8 @@
             ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Paddock</DisplayName>
-    <PublisherDisplayName>Paddock Contributors</PublisherDisplayName>
+    <DisplayName>Paddock Punk Edition</DisplayName>
+    <PublisherDisplayName>Intelligent Punk Prod.</PublisherDisplayName>
     <Description>Desktop icon organizer for Windows</Description>
     <Logo>Images\StoreLogo.png</Logo>
   </Properties>
@@ -31,7 +31,7 @@
     <Application Id="Paddock"
                  Executable="Paddock.exe"
                  EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="Paddock"
+      <uap:VisualElements DisplayName="Paddock Punk Edition"
                           Description="Desktop icon organizer for Windows"
                           Square150x150Logo="Images\Square150x150Logo.png"
                           Square44x44Logo="Images\Square44x44Logo.png"

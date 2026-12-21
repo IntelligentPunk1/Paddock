@@ -576,7 +576,7 @@
     <value>Контур группы</value>
   </data>
   <data name="PaddockQuickGuide" xml:space="preserve">
-    <value>Краткая справка Paddock</value>
+    <value>Краткая справка Paddock Punk Edition</value>
   </data>
   <data name="PaddockRebuiltYourPaddocks" xml:space="preserve">
     <value>Paddock восстановил группы</value>
@@ -585,7 +585,7 @@
     <value>Paddock перезапущен</value>
   </data>
   <data name="PaddockSettings" xml:space="preserve">
-    <value>Настройки Paddock</value>
+    <value>Настройки Paddock Punk Edition</value>
   </data>
   <data name="PaddockStoppedUnexpectedlyAndHasStartedAgain" xml:space="preserve">
     <value>Работа Paddock неожиданно прервалась. Приложение перезапущено, группы снова на рабочем столе.</value>
@@ -842,7 +842,7 @@
     <value>воспользуйтесь меню значка рядом с часами</value>
   </data>
   <data name="WelcomeToPaddock" xml:space="preserve">
-    <value>Добро пожаловать в Paddock</value>
+    <value>Добро пожаловать в Paddock Punk Edition</value>
   </data>
   <data name="WhatHappenedIsIn0StartPaddock" xml:space="preserve">
     <value>
@@ -866,5 +866,11 @@
   </data>
   <data name="YourPaddocksAreThereAsSoonAs" xml:space="preserve">
     <value>Группы появятся сразу после входа в Windows</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>Paddock Punk Edition</value>
+  </data>
+  <data name="EditionCredits" xml:space="preserve">
+    <value>Неофициальный форк · лицензия MIT&#10;Разработчик оригинала: HappyDane&#10;Доработки: Intelligent Punk&#10;Издатель: Intelligent Punk Prod.</value>
   </data>
 </root>

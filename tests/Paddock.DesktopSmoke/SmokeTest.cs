@@ -626,7 +626,7 @@ internal sealed class SmokeTest
                 Check(second.WaitForExit(20000), "The second Paddock.exe did not exit.");
             }
 
-            WaitUntil(() => (settings = FindAppWindow("Paddock Settings")) != IntPtr.Zero, "the Settings window to open",
+            WaitUntil(() => (settings = FindAppWindow("Paddock Punk Edition Settings")) != IntPtr.Zero, "the Settings window to open",
                 TimeSpan.FromSeconds(10), DescribeAppWindows);
             Check(!_app!.HasExited, "The running Paddock exited when a second one was started.");
             Thread.Sleep(800);
@@ -646,7 +646,7 @@ internal sealed class SmokeTest
                 "the Quick Guide link", TimeSpan.FromSeconds(3));
             ((InvokePattern)link.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
 
-            WaitUntil(() => (guide = FindAppWindow("Paddock Quick Guide")) != IntPtr.Zero, "the Quick Guide to open",
+            WaitUntil(() => (guide = FindAppWindow("Paddock Punk Edition Quick Guide")) != IntPtr.Zero, "the Quick Guide to open",
                 TimeSpan.FromSeconds(10), DescribeAppWindows);
             Thread.Sleep(800);
             KeepImage("guide", RectangleOf(guide));
@@ -662,7 +662,7 @@ internal sealed class SmokeTest
                     Native.Close(window);
             }
 
-            WaitUntil(() => FindAppWindow("Paddock Quick Guide") == IntPtr.Zero && FindAppWindow("Paddock Settings") == IntPtr.Zero,
+            WaitUntil(() => FindAppWindow("Paddock Punk Edition Quick Guide") == IntPtr.Zero && FindAppWindow("Paddock Punk Edition Settings") == IntPtr.Zero,
                 "Settings and the Quick Guide to close", TimeSpan.FromSeconds(10), DescribeAppWindows);
         }
     }

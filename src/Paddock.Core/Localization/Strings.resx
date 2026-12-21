@@ -576,7 +576,7 @@ They are safe in the hidden folder Desktop\.Paddock.</value>
     <value>Paddock outline</value>
   </data>
   <data name="PaddockQuickGuide" xml:space="preserve">
-    <value>Paddock Quick Guide</value>
+    <value>Paddock Punk Edition Quick Guide</value>
   </data>
   <data name="PaddockRebuiltYourPaddocks" xml:space="preserve">
     <value>Paddock rebuilt your paddocks</value>
@@ -585,7 +585,7 @@ They are safe in the hidden folder Desktop\.Paddock.</value>
     <value>Paddock restarted</value>
   </data>
   <data name="PaddockSettings" xml:space="preserve">
-    <value>Paddock Settings</value>
+    <value>Paddock Punk Edition Settings</value>
   </data>
   <data name="PaddockStoppedUnexpectedlyAndHasStartedAgain" xml:space="preserve">
     <value>Paddock stopped unexpectedly and has started again. Your paddocks are back.</value>
@@ -842,7 +842,7 @@ So that nothing is out of sight, it put your {0} icon(s) back on the desktop.</v
     <value>use the tray menu</value>
   </data>
   <data name="WelcomeToPaddock" xml:space="preserve">
-    <value>Welcome to Paddock</value>
+    <value>Welcome to Paddock Punk Edition</value>
   </data>
   <data name="WhatHappenedIsIn0StartPaddock" xml:space="preserve">
     <value>
@@ -866,5 +866,11 @@ What happened is in {0}. Start Paddock again whenever you are ready.</value>
   </data>
   <data name="YourPaddocksAreThereAsSoonAs" xml:space="preserve">
     <value>Your paddocks are there as soon as you sign in</value>
+  </data>
+  <data name="ProductName" xml:space="preserve">
+    <value>Paddock Punk Edition</value>
+  </data>
+  <data name="EditionCredits" xml:space="preserve">
+    <value>Unofficial fork · MIT License&#10;Original developer: HappyDane&#10;Modifications by Intelligent Punk&#10;Publisher: Intelligent Punk Prod.</value>
   </data>
 </root>
