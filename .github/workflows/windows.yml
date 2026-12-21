@@ -2,14 +2,14 @@ name: windows
 
 on:
   push:
-    # Branches only: a version tag is built (through this same workflow) by release.yml.
+    # The manual release workflow calls this same build and test job.
     branches: ["**"]
   pull_request:
   workflow_dispatch:
   workflow_call:
     inputs:
       version:
-        description: Version to stamp on Paddock.exe (1.2.3). Empty for the one in Directory.Build.props.
+        description: Version to stamp on Paddock.exe (1.0.1-punk.5). Empty for the one in Directory.Build.props.
         type: string
         default: ""
 
@@ -41,12 +41,19 @@ jobs:
           $extra = @()
           if ($env:PADDOCK_VERSION) { $extra += "-p:Version=$env:PADDOCK_VERSION" }
           dotnet publish src/Paddock.App -c Release -p:PublishProfile=win-x64 @extra
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $version = $env:PADDOCK_VERSION
+          if (-not $version) { $version = ([xml](Get-Content -Raw Directory.Build.props)).Project.PropertyGroup.Version }
+          ./tools/verify-publish.ps1 -PublishDirectory artifacts/publish/win-x64 -Version $version
 
       - name: Upload Paddock.exe
         uses: actions/upload-artifact@v4
         with:
           name: Paddock-win-x64
-          path: artifacts/publish/win-x64/Paddock.exe
+          path: |
+            artifacts/publish/win-x64/Paddock.exe
+            artifacts/publish/win-x64/LICENSE
           if-no-files-found: error
 
   desktop-smoke:

@@ -20,6 +20,13 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Paddock.LICENSE" />
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToPublishDirectory="Always">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+  </ItemGroup>
+
   <!-- WinForms assembly for NotifyIcon (tray icon) without implicit usings -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />

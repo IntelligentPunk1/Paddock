@@ -143,17 +143,11 @@ dotnet run --project src/Paddock.App
 ```bash
 dotnet publish src/Paddock.App -c Release -p:PublishProfile=win-x64
 ```
-Output: a single self-contained `Paddock.exe` — no .NET runtime required on the target machine.
+The output directory contains the self-contained `Paddock.exe` and the full `LICENSE`. Keep the license with the executable when sharing the build.
 
 ### Releasing
-Add a section for the version to [CHANGELOG.md](CHANGELOG.md), then either open
-**Actions → release → Run workflow** and type the version (`1.2.3`), or push a tag:
-```bash
-git tag v1.2.3 && git push origin v1.2.3
-```
-`.github/workflows/release.yml` stamps that version on the exe, runs the unit
-tests and the desktop smoke test, and — only if they pass — publishes a GitHub
-release with `Paddock.exe`, its SHA-256 and the changelog section as notes.
+
+Add a section for the version to [CHANGELOG.md](CHANGELOG.md), then open **Actions → release → Run workflow** and enter the version, for example `1.0.1-punk.5`. Select the source ref for that package and confirm it contains the intended numbered patches. The workflow verifies the EXE metadata and embedded license, runs the unit and desktop smoke tests, and creates a draft with the EXE and LICENSE together in a ZIP. Review the draft and its SHA-256 before publishing.
 
 ---
 
