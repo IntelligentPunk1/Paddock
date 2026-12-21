@@ -60,7 +60,7 @@
                 <Image Source="pack://application:,,,/Resources/paddock.png" Width="40" Height="40" Margin="0,0,14,0"
                        RenderOptions.BitmapScalingMode="HighQuality" />
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Paddock" Style="{StaticResource WindowTitle}" />
+                    <TextBlock Text="{loc:Text ProductName}" Style="{StaticResource WindowTitle}" />
                     <TextBlock Text="{loc:Text SettingsSaveDescription}" Style="{StaticResource WindowSubtitle}" FontSize="12" />
                 </StackPanel>
             </StackPanel>
@@ -237,6 +237,9 @@
             <TextBlock Text="{loc:Text NEWPADDOCKS}" Style="{StaticResource SectionHeading}" />
             <views:AppearancePanel DataContext="{Binding NewPaddockAppearance}"
                                    IsEmbedded="True" Margin="0,0,0,20" />
+
+            <TextBlock Text="{loc:Text EditionCredits}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,0,0,12" />
 
             <!-- Footer -->
             <Grid>

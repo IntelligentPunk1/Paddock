@@ -1,10 +1,19 @@
-# Paddock
+# Paddock Punk Edition
 
-A free, open-source desktop icon organizer for Windows — inspired by Stardock Fences.
+Paddock Punk Edition is an unofficial fork of [Paddock](https://github.com/HappyDane/Paddock), a free Windows desktop icon organizer originally developed by [HappyDane](https://github.com/HappyDane). This edition is developed by Intelligent Punk and published by Intelligent Punk Prod. under the MIT License.
 
 Create styled zones on your desktop to group and organize icons. Clean, minimal, and fast.
 
 ---
+
+## Punk Edition changes
+
+- Desktop groups stay off the taskbar after you open a shortcut.
+- Settings → New Paddocks lets you set the full appearance for newly created groups.
+- Settings → General → Language lets you choose English or Russian. Restart the app to apply the choice.
+- The second release package adds persistent drag-and-drop ordering within desktop groups. Automatic sorting remains available.
+
+See the [changelog](CHANGELOG.md) for the contents of both release packages.
 
 ## Features
 
@@ -104,9 +113,7 @@ always confirmed before anything moves.
 ## Quick Start
 
 ### Download
-Get `Paddock.exe` from the latest
-[**release**](https://github.com/HappyDane/Paddock/releases/latest) and run it —
-it is self-contained, with no .NET to install and no installer. Windows
+Download the Windows x64 package from the [Punk Edition releases](https://github.com/IntelligentPunk1/Paddock/releases). Extract the ZIP and run `Paddock.exe`. The executable is self-contained. Windows
 SmartScreen may warn about an unsigned app the first time: *More info → Run
 anyway*. Paddock says hello with a one-page Quick Guide; then hold the right
 mouse button on an empty part of the desktop, drag out an area and pick
@@ -114,7 +121,7 @@ mouse button on an empty part of the desktop, drag out an area and pick
 
 Want the very latest? Every push also builds a ready-to-run exe: open the
 latest successful run of the
-[**windows** workflow](https://github.com/HappyDane/Paddock/actions/workflows/windows.yml)
+[**windows** workflow](https://github.com/IntelligentPunk1/Paddock/actions/workflows/windows.yml)
 and download the **Paddock-win-x64** artifact.
 
 The same run also contains `desktop-smoke-*` artifacts: screenshots of the
@@ -126,7 +133,7 @@ end-to-end test driving that exact exe on Windows Server 2022 and 2025.
 
 ### Build & Run
 ```bash
-git clone https://github.com/HappyDane/Paddock.git
+git clone https://github.com/IntelligentPunk1/Paddock.git
 cd Paddock
 dotnet build
 dotnet run --project src/Paddock.App
@@ -214,13 +221,7 @@ if you ever need to see what the app thought it was doing. Settings include:
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the full plan.
-
-**v1.0** — Core organizer (zones, sorting, styling, drag-drop, auto-organize, self-healing)
-
-**v2.0** — Tabbed zone groups, search across zones, wallpaper-aware theming, drag-to-action zones
-
-**v3.0** — Peek mode, folder portals, multi-monitor, desktop pages
+The long-term goal is to release **Paddock Punk Edition 2.0**. The original project's plans are available in the [upstream roadmap](https://github.com/HappyDane/Paddock/blob/v1.0.1/ROADMAP.md).
 
 ---
 
@@ -238,4 +239,4 @@ See [ROADMAP.md](ROADMAP.md) for the full plan.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Copyright (c) 2026 Paddock Contributors. Punk Edition modifications by Intelligent Punk.

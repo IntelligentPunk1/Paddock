@@ -85,7 +85,7 @@ public class SettingsViewModel : INotifyPropertyChanged
         new("hover", UiText.Get("OnHover")),
     ];
 
-    public string VersionText => $"Paddock {App.VersionText}";
+    public string VersionText => App.VersionText;
 
     // --- General ---
 

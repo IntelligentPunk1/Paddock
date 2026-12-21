@@ -83,7 +83,7 @@ internal sealed class TrayIcon : IDisposable
 
         _icon = new NotifyIcon
         {
-            Text = "Paddock",
+            Text = UiText.Get("ProductName"),
             Icon = LoadIcon(),
             ContextMenuStrip = _menu,
             Visible = true,

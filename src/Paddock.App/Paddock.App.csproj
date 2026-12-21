@@ -5,6 +5,7 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>Paddock.App</RootNamespace>
     <AssemblyName>Paddock</AssemblyName>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
     <!-- Program.Main runs the crash watchdog and restore-all before WPF loads. -->
     <StartupObject>Paddock.App.Program</StartupObject>
     <!-- Drawn by tools/make-icon.py. -->

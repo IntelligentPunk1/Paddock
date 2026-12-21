@@ -45,13 +45,15 @@ public partial class App : Application, ITrayCommands
     /// </summary>
     internal bool HotkeyActive { get; private set; }
 
-    /// <summary>What this build calls itself: "1.2.0".</summary>
+    /// <summary>The release version shown in Settings and the log.</summary>
     internal static string VersionText
     {
         get
         {
-            var version = typeof(App).Assembly.GetName().Version;
-            return version is null ? "?" : $"{version.Major}.{version.Minor}.{version.Build}";
+            var assembly = typeof(App).Assembly;
+            return System.Reflection.CustomAttributeExtensions
+                .GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(assembly)?.InformationalVersion
+                ?? assembly.GetName().Version?.ToString(3) ?? "?";
         }
     }
 
@@ -74,7 +76,7 @@ public partial class App : Application, ITrayCommands
         // The watchdog, --restore-all and the elevated helper never get here:
         // Program.Main runs those before WPF loads.
         InstallCrashHandlers();
-        Log.Info($"Paddock starting (v{VersionText}).");
+        Log.Info($"Paddock Punk Edition starting (v{VersionText}).");
 
         if (!ClaimSingleInstance())
         {
