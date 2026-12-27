@@ -145,6 +145,10 @@ dotnet publish src/Paddock.App -c Release -p:PublishProfile=win-x64
 ```
 The output directory contains the self-contained `Paddock.exe` and the full `LICENSE`. Keep the license with the executable when sharing the build.
 
+### Edition icon
+
+The original artwork for this edition is [Paddock-Punk-Edition.svg](assets/Paddock-Punk-Edition.svg). The approved multi-size ICO is used directly by Windows and by the tray. Run `python tools/make-icon.py` to refresh the in-app PNG from the largest frame of that ICO.
+
 ### Releasing
 
 Add a section for the version to [CHANGELOG.md](CHANGELOG.md), then open **Actions → release → Run workflow** and enter the version, for example `1.0.1-punk.5`. Select the source ref for that package and confirm it contains the intended numbered patches. The workflow verifies the EXE metadata and embedded license, runs the unit and desktop smoke tests, and creates a draft with the EXE and LICENSE together in a ZIP. Review the draft and its SHA-256 before publishing.

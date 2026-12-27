@@ -8,7 +8,7 @@
     <AssemblyTitle>$(Product)</AssemblyTitle>
     <!-- Program.Main runs the crash watchdog and restore-all before WPF loads. -->
     <StartupObject>Paddock.App.Program</StartupObject>
-    <!-- Drawn by tools/make-icon.py. -->
+    <!-- Approved Windows icon for the executable and its shortcuts. -->
     <ApplicationIcon>..\..\assets\paddock.ico</ApplicationIcon>
   </PropertyGroup>
 

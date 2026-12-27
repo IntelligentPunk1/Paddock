@@ -21,8 +21,8 @@ src/
 tests/
   Paddock.Core.Tests/   → Unit tests for core logic
   Paddock.DesktopSmoke/ → End-to-end test of the real exe on a Windows desktop (CI)
-assets/                 → paddock.ico (app + tray icon) and paddock.png
-tools/make-icon.py      → Draws the icon (Pillow); re-run it to change the icon
+assets/                 → paddock.ico (app + tray), paddock.png, and Paddock-Punk-Edition.svg (source)
+tools/make-icon.py      → Extracts the in-app PNG from the approved ICO (Python standard library)
 ```
 
 ## Architecture Rules
