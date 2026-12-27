@@ -27,7 +27,7 @@ def main():
         raise ValueError("The PNG dimensions do not match the ICO frame")
 
     (assets / "paddock.png").write_bytes(png)
-    print(f"Extracted {width or 256}×{height or 256} PNG from paddock.ico")
+    print(f"Extracted {width or 256}x{height or 256} PNG from paddock.ico")
 
 
 if __name__ == "__main__":
