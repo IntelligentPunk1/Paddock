@@ -9,7 +9,7 @@ on:
   workflow_call:
     inputs:
       version:
-        description: Version to stamp on Paddock.exe (1.0.1-punk.5). Empty for the one in Directory.Build.props.
+        description: Version to stamp on Paddock.exe (MAJOR.MINOR.PATCH). Empty for the one in Directory.Build.props.
         type: string
         default: ""
 

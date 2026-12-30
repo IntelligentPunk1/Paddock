@@ -11,9 +11,8 @@ Create styled zones on your desktop to group and organize icons. Clean, minimal,
 - Desktop groups stay off the taskbar after you open a shortcut.
 - Settings → New Paddocks lets you set the full appearance for newly created groups.
 - Settings → General → Language lets you choose English or Russian. Restart the app to apply the choice.
-- The second release package adds persistent drag-and-drop ordering within desktop groups. Automatic sorting remains available.
 
-See the [changelog](CHANGELOG.md) for the contents of both release packages.
+See the [changelog](CHANGELOG.md) for version 1.0.1. Release numbers use MAJOR.MINOR.PATCH. Patch IDs are numbered independently.
 
 ## Features
 
@@ -147,7 +146,7 @@ The output directory contains the self-contained `Paddock.exe` and the full `LIC
 
 ### Releasing
 
-Add a section for the version to [CHANGELOG.md](CHANGELOG.md), then open **Actions → release → Run workflow** and enter the version, for example `1.0.1-punk.5`. Select the source ref for that package and confirm it contains the intended numbered patches. The workflow verifies the EXE metadata and embedded license, runs the unit and desktop smoke tests, and creates a draft with the EXE and LICENSE together in a ZIP. Review the draft and its SHA-256 before publishing.
+Add a section for the version to [CHANGELOG.md](CHANGELOG.md), then open **Actions → release → Run workflow** and enter the version, for example `1.0.1`. Select the source ref for that package and confirm it contains the intended numbered patches. The workflow verifies the EXE metadata and embedded license, runs the unit and desktop smoke tests, and creates a draft with the EXE and LICENSE together in a ZIP. Review the draft and its SHA-256 before publishing.
 
 ---
 
@@ -215,7 +214,7 @@ if you ever need to see what the app thought it was doing. Settings include:
 
 ## Roadmap
 
-The long-term goal is to release **Paddock Punk Edition 2.0**. The original project's plans are available in the [upstream roadmap](https://github.com/HappyDane/Paddock/blob/v1.0.1/ROADMAP.md).
+Group password protection is planned for **1.1.0**. The long-term goal is **Paddock Punk Edition 2.0.0**. The original project's plans are available in the [upstream roadmap](https://github.com/HappyDane/Paddock/blob/v1.0.1/ROADMAP.md).
 
 ---
 

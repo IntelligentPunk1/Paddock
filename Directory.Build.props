@@ -6,9 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RootNamespace>Paddock</RootNamespace>
-    <!-- One version for every assembly, shown in Settings and stamped on Paddock.exe.
-         A release build overrides it from the tag: -p:Version=1.0.1-punk.4 -->
-    <Version>1.0.1-punk.4</Version>
+    <!-- Single source for Settings, the EXE and the release workflow. -->
+    <Version>1.0.1</Version>
+    <FileVersion>$(Version)</FileVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Paddock Contributors;Intelligent Punk</Authors>
     <Company>Intelligent Punk Prod.</Company>

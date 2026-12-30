@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to release, like 1.0.1-punk.5 (must appear in CHANGELOG.md)
+        description: Version to release, in MAJOR.MINOR.PATCH format (must appear in CHANGELOG.md)
         required: true
         type: string
 
@@ -27,8 +27,8 @@ jobs:
           REQUESTED: ${{ inputs.version }}
         run: |
           VERSION="${REQUESTED#v}"
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-punk\.[1-9][0-9]*)?$ ]]; then
-            echo "Expected a version such as 1.0.1-punk.5 or 2.0.0." >&2
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Expected a version in MAJOR.MINOR.PATCH format." >&2
             exit 1
           fi
           DECLARED=$(sed -n 's/^[[:space:]]*<Version>\([^<]*\)<\/Version>.*/\1/p' Directory.Build.props)
