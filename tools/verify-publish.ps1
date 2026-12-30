@@ -3,6 +3,7 @@ param(
     [string] $PublishDirectory,
 
     [Parameter(Mandatory)]
+    [ValidatePattern('^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\z')]
     [string] $Version
 )
 
@@ -19,6 +20,7 @@ $info = $exe.VersionInfo
 if ($info.ProductName -ne 'Paddock Punk Edition' -or
     $info.FileDescription -ne 'Paddock Punk Edition' -or
     $info.CompanyName -ne 'Intelligent Punk Prod.' -or
+    $info.FileVersion -ne $Version -or
     $info.ProductVersion -ne $Version -or
     $info.LegalCopyright -notlike '*Copyright (c) 2026 Paddock Contributors*') {
     throw 'Unexpected Paddock.exe version metadata.'

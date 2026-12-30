@@ -2,21 +2,20 @@
 
 What changed for people who use Paddock. Newest first.
 
-## 1.0.1-punk.5
+## 1.0.2
 
-- **07** — Use the Paddock Punk Edition icon in Windows and throughout the app.
+Includes patches 01-07. This release adds two changes to 1.0.1.
 
-- **04** — Reorder shortcuts by dragging them inside a group. The order is saved. New groups start in manual mode; existing groups retain their selected sort until manual ordering is used. Includes **01–03**.
-- **05** — Paddock Punk Edition branding and credits.
-- **06** — Embed the full MIT license in the executable and include it with downloadable builds.
+- **04** - Drag shortcuts into a custom order inside each group. New groups use manual ordering. Existing groups keep their selected sort until you reorder a shortcut.
+- **07** - Use the Paddock Punk Edition icon in Windows and throughout the app.
 
-## 1.0.1-punk.4
+## 1.0.1
 
-- **01** — Keep desktop groups off the taskbar when opening shortcuts.
-- **02** — Set the full default appearance for new groups.
-- **03** — Choose English or Russian in Settings.
-- **05** — Paddock Punk Edition branding and credits.
-- **06** — Embed the full MIT license in the executable and include it with downloadable builds.
+- **01** - Keep desktop groups off the taskbar when opening shortcuts.
+- **02** - Set the full default appearance for new groups.
+- **03** - Choose English or Russian in Settings.
+- **05** - Paddock Punk Edition branding and credits.
+- **06** - Embed the full MIT license in the executable and include it with downloadable builds.
 
 ## 1.0.0
 
