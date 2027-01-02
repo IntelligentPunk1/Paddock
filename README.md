@@ -12,7 +12,7 @@ Create styled zones on your desktop to group and organize icons. Clean, minimal,
 - Settings → New Paddocks lets you set the full appearance for newly created groups.
 - Settings → General → Language lets you choose English or Russian. Restart the app to apply the choice.
 - Version 1.0.2 adds manual shortcut ordering and the edition icon. Automatic sorting remains available.
-
+- Drag a shortcut to any full cell inside its group. Empty spaces stay empty. Drop onto another shortcut to swap positions or drag a selection together. Sorting by name, type, date or size temporarily packs the grid. Choose manual order to restore the saved cells. Dragging while sorted starts a new layout from the visible order.
 - Right-click the title and choose **Set password or PIN**. Use at least four characters or four PIN digits. Double-click the title to unlock or roll up again. The key indicates protection, separate from the position lock. Protected groups never open on hover. Hiding the group, locking Windows and restarting also lock it. Changing or removing protection requires the current secret. This only hides shortcuts in Paddock. Explorer, the files and the standalone recovery command remain accessible.
 
 See the [changelog](CHANGELOG.md) for version 1.1.0. Release numbers use MAJOR.MINOR.PATCH. Patch IDs are numbered independently.

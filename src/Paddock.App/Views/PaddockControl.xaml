@@ -145,7 +145,8 @@
 
         <Grid>
             <!-- Icon grid (hidden when rolled up) -->
-            <ScrollViewer x:Name="IconScroller"
+            <ScrollViewer x:Name="IconScroller" SizeChanged="GridSizeChanged"
+                          HorizontalContentAlignment="Stretch"
                           Margin="6,32,6,6"
                           Template="{StaticResource OverlayScrollViewer}"
                           VerticalScrollBarVisibility="Auto"
@@ -153,11 +154,13 @@
                           Focusable="False"
                           Background="Transparent"
                           Visibility="{Binding ContentVisibility}">
-                <ItemsControl x:Name="IconList" ItemsSource="{Binding Icons}" Focusable="False">
+                <ItemsControl x:Name="IconList" Height="{Binding GridHeight}" VerticalAlignment="Top" ItemsSource="{Binding Icons}" Focusable="False">
                     <!-- Names each icon for UI Automation (screen readers, and
                          the desktop smoke test) instead of the view model's type name. -->
                     <ItemsControl.ItemContainerStyle>
                         <Style TargetType="ContentPresenter">
+                            <Setter Property="Canvas.Left" Value="{Binding GridLeft}" />
+                            <Setter Property="Canvas.Top" Value="{Binding GridTop}" />
                             <Setter Property="AutomationProperties.Name" Value="{Binding DisplayName}" />
                             <Style.Triggers>
                                 <!-- So a screen reader can say which icons are selected. -->
@@ -169,7 +172,7 @@
                     </ItemsControl.ItemContainerStyle>
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal" />
+                            <Canvas />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
@@ -232,8 +235,9 @@
                 </ItemsControl>
             </ScrollViewer>
             <Canvas x:Name="ReorderOverlay" IsHitTestVisible="False" ClipToBounds="True">
-                <Border x:Name="ReorderMarker" Width="3" CornerRadius="1"
-                        Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
+                <Border x:Name="ReorderMarker" CornerRadius="6" BorderThickness="2"
+                        BorderBrush="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"
+                        Background="#241889FF"
                         Visibility="Collapsed" />
             </Canvas>
 

@@ -532,7 +532,8 @@ public partial class PaddockControl : UserControl
             ReorderMarker.Visibility = target is null ? Visibility.Collapsed : Visibility.Visible;
             if (target is { } slot)
             {
-                Canvas.SetLeft(ReorderMarker, slot.Marker.X - ReorderMarker.Width / 2);
+                ReorderMarker.Width = slot.Marker.Width;
+                Canvas.SetLeft(ReorderMarker, slot.Marker.X);
                 Canvas.SetTop(ReorderMarker, slot.Marker.Y);
                 ReorderMarker.Height = slot.Marker.Height;
             }
@@ -601,39 +602,28 @@ public partial class PaddockControl : UserControl
             && data.GetData(typeof(IconDragData)) is IconDragData icons
             && icons.SourcePaddockId == ViewModel.Id ? icons : null;
 
-    private (string AnchorPath, bool After, Rect Marker)? GetReorderTarget(Point cursor)
+    private void GridSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (DataContext is PaddockViewModel vm) vm.ResizeGrid(e.NewSize.Width);
+    }
+
+    private (Cell Cell, Rect Marker)? GetReorderTarget(Point cursor)
     {
         var viewport = IconScroller.TransformToVisual(ReorderOverlay)
             .TransformBounds(new Rect(IconScroller.RenderSize));
-        if (!IconScroller.IsVisible || !viewport.Contains(cursor))
-            return null;
+        if (!IconScroller.IsVisible || !viewport.Contains(cursor)) return null;
 
-        (string AnchorPath, bool After, Rect Marker)? target = null;
-        for (var i = 0; i < IconList.Items.Count; i++)
-        {
-            if (IconList.ItemContainerGenerator.ContainerFromIndex(i) is not FrameworkElement cell
-                || IconList.Items[i] is not IconViewModel icon)
-                continue;
-
-            var bounds = cell.TransformToVisual(ReorderOverlay).TransformBounds(new Rect(cell.RenderSize));
-            if (bounds.Bottom <= viewport.Top || bounds.Top >= viewport.Bottom)
-                continue;
-
-            // Stay at the end of this row if the pointer is in its empty space.
-            if (target is not null && cursor.Y < bounds.Top)
-                return target;
-
-            var after = cursor.Y >= bounds.Bottom
-                || (cursor.Y >= bounds.Top && cursor.X >= bounds.Left + bounds.Width / 2);
-            var top = Math.Max(bounds.Top + 3, viewport.Top);
-            var bottom = Math.Min(bounds.Bottom - 3, viewport.Bottom);
-            var marker = new Rect(after ? bounds.Right : bounds.Left, top, 0, Math.Max(0, bottom - top));
-            target = (icon.FullPath, after, marker);
-            if (!after || (cursor.Y < bounds.Bottom && cursor.X < bounds.Right))
-                return target;
-        }
-
-        return target;
+        var width = ViewModel.ColumnWidth;
+        var height = ViewModel.RowHeight;
+        var origin = IconList.TranslatePoint(new Point(), ReorderOverlay);
+        var col = Math.Clamp((int)((cursor.X - origin.X) / width), 0, ViewModel.GridColumns - 1);
+        var row = Math.Max(0, (int)((cursor.Y - origin.Y) / height));
+        // Don't put a shortcut in a barely visible row at the bottom of an otherwise full grid.
+        var last = Math.Max(0, (int)(Math.Max(IconScroller.ViewportHeight, ViewModel.GridHeight) / height) - 1);
+        row = Math.Min(row, last);
+        var marker = new Rect(origin.X + col * width + 2, origin.Y + row * height + 2, width - 4, height - 4);
+        marker.Intersect(viewport);
+        return marker.IsEmpty ? null : (new Cell(row, col), marker);
     }
 
     private void Paddock_Drop(object sender, DragEventArgs e)
@@ -648,7 +638,7 @@ public partial class PaddockControl : UserControl
             e.Effects = DragDropEffects.None;
             e.Handled = true;
             if (GetReorderTarget(e.GetPosition(ReorderOverlay)) is { } target)
-                ViewModel.ReorderIcons(icons, target.AnchorPath, target.After);
+                ViewModel.PlaceIcons(icons, target.Cell);
             return;
         }
 
@@ -781,6 +771,7 @@ public partial class PaddockControl : UserControl
         data.SetData(typeof(IconDragData), new IconDragData
         {
             SourcePaddockId = ViewModel.Id,
+            GrabbedPath = icon.FullPath,
             DesktopPaths = paths,
         });
 
@@ -925,11 +916,7 @@ public partial class PaddockControl : UserControl
         if (!ViewModel.IsExpanded)
             return;
 
-        // How many icons fit across decides what "up" and "down" mean.
-        var cell = ViewModel.IconCellWidth + 4;
-        var columns = Math.Max(1, (int)(IconList.ActualWidth / cell));
-
-        if (ViewModel.MoveSelection(move, columns, extend) is { } focused
+        if (ViewModel.MoveSelection(move, ViewModel.GridColumns, extend) is { } focused
             && IconList.ItemContainerGenerator.ContainerFromItem(focused) is FrameworkElement container)
         {
             container.BringIntoView();

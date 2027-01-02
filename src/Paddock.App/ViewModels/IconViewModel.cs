@@ -47,6 +47,18 @@ public class IconViewModel : INotifyPropertyChanged
     /// </summary>
     public string DisplayName { get; }
 
+    public double GridLeft { get; private set; }
+    public double GridTop { get; private set; }
+
+    internal void Place(double left, double top)
+    {
+        if (GridLeft == left && GridTop == top) return;
+        GridLeft = left;
+        GridTop = top;
+        OnPropertyChanged(nameof(GridLeft));
+        OnPropertyChanged(nameof(GridTop));
+    }
+
     public string FullPath => _entry.DesktopPath;
 
     /// <summary>Tooltip: the real file name, plus where it actually lives.</summary>

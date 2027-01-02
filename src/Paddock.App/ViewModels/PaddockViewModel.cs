@@ -648,6 +648,7 @@ public class PaddockViewModel : INotifyPropertyChanged
         foreach (var icon in Icons)
             icon.SetTint(tint);
 
+        if (_gridIconSize != IconSize) ArrangeGrid();
         foreach (var name in AppearanceProperties)
             OnPropertyChanged(name);
 
@@ -706,15 +707,14 @@ public class PaddockViewModel : INotifyPropertyChanged
         if (IsBlocked)
         {
             if (Icons.Count != 0) Icons.Clear();
+            GridHeight = 0;
+            OnPropertyChanged(nameof(GridHeight));
             return;
         }
 
         var desired = PaddockManager.GetSortedIcons(_model);
 
-        if (MatchesCurrentIcons(desired))
-            return;
-
-        ReconcileIcons(desired);
+        ArrangeGrid(desired);
 
         if (_selection.Retain(IconOrder()))
             SyncSelection();
@@ -754,7 +754,19 @@ public class PaddockViewModel : INotifyPropertyChanged
     /// </summary>
     public IconViewModel? MoveSelection(SelectionMove move, int columns, bool extend)
     {
-        var key = _selection.Move(IconOrder(), columns, move, extend);
+        string? key;
+        if (_model.ManualColumns > 0 && IsManualOrder && move is SelectionMove.Up or SelectionMove.Down
+            && Icons.FirstOrDefault(i => PathEquals(i.FullPath, _selection.Focus ?? "")) is { } current)
+        {
+            var direction = move == SelectionMove.Down ? 1 : -1;
+            var next = Icons.Where(i => direction * (i.GridTop - current.GridTop) > 0)
+                .OrderBy(i => Math.Abs(i.GridTop - current.GridTop))
+                .ThenBy(i => Math.Abs(i.GridLeft - current.GridLeft)).FirstOrDefault() ?? current;
+            key = next.FullPath;
+            _selection.Click(IconOrder(), key, shift: extend);
+        }
+        else
+            key = _selection.Move(IconOrder(), columns, move, extend);
         SyncSelection();
 
         return key is null
@@ -862,10 +874,48 @@ public class PaddockViewModel : INotifyPropertyChanged
         return null;
     }
 
-    public void ReorderIcons(IconDragData icons, string anchorPath, bool after)
+    private IconSize _gridIconSize;
+    private double _gridWidth;
+    public double ColumnWidth => IconCellWidth + 4;
+    public double RowHeight => IconCellHeight + 4;
+    public int GridColumns => Math.Max(1, (int)(_gridWidth / ColumnWidth));
+    public double GridHeight { get; private set; }
+
+    public void ResizeGrid(double width)
     {
-        if (_manager.ReorderPaddockIcons(Id, icons.DesktopPaths, anchorPath, after))
-            RefreshSort();
+        if (width <= 0 || width == _gridWidth) return;
+        var before = GridColumns;
+        _gridWidth = width;
+        if (before != GridColumns) ArrangeGrid();
+    }
+
+    private void ArrangeGrid(List<IconEntry>? order = null)
+    {
+        if (IsBlocked) return;
+        _gridIconSize = IconSize;
+        order ??= PaddockManager.GetSortedIcons(_model);
+        var cells = ShortcutGrid.Project(_model, order, GridColumns);
+        var visual = _model.ManualColumns > 0 && IsManualOrder
+            ? order.OrderBy(i => cells[i].Row).ThenBy(i => cells[i].Col).ToList()
+            : order;
+        if (!MatchesCurrentIcons(visual)) ReconcileIcons(visual);
+        for (var i = 0; i < visual.Count; i++)
+        {
+            var cell = cells[visual[i]];
+            Icons[i].Place(cell.Col * ColumnWidth, cell.Row * RowHeight);
+        }
+        var height = visual.Count == 0 ? 0 : (cells[visual[^1]].Row + 1) * RowHeight;
+        if (GridHeight == height) return;
+        GridHeight = height;
+        OnPropertyChanged(nameof(GridHeight));
+    }
+
+    public void PlaceIcons(IconDragData drag, Cell target)
+    {
+        if (IsBlocked || drag.SourcePaddockId != Id ||
+            !ShortcutGrid.Move(_model, drag.DesktopPaths, drag.GrabbedPath, target, GridColumns)) return;
+        _manager.SaveLayout();
+        RefreshSort();
     }
 
     /// <summary>

@@ -416,7 +416,7 @@ public class PaddockManager
             if (!touched)
                 continue;
 
-            ReassignGridPositions(paddock);
+            if (paddock.ManualColumns == null) ReassignGridPositions(paddock);
             changed = true;
         }
 
@@ -533,7 +533,7 @@ public class PaddockManager
         if (sortBy != SortField.Manual)
             paddock.Icons = GetSortedIcons(paddock);
 
-        ReassignGridPositions(paddock);
+        if (paddock.ManualColumns == null) ReassignGridPositions(paddock);
         SaveLayout();
     }
 
@@ -565,6 +565,7 @@ public class PaddockManager
 
         paddock.Icons = remaining;
         paddock.SortBy = SortField.Manual;
+        paddock.ManualColumns = null;
         ReassignGridPositions(paddock);
         SaveLayout();
         return true;
@@ -587,6 +588,8 @@ public class PaddockManager
 
             SortField.DateModified => SortByFileDate(paddock.Icons, paddock.SortAscending),
             SortField.FileSize => SortByFileSize(paddock.Icons, paddock.SortAscending),
+            SortField.Manual when paddock.ManualColumns > 0 => paddock.Icons
+                .OrderBy(i => i.GridPosition?.Row).ThenBy(i => i.GridPosition?.Col).ToList(),
             _ => paddock.Icons.ToList()
         };
     }
@@ -664,6 +667,8 @@ public class PaddockManager
 
     private static GridPosition GetNextGridPosition(PaddockModel paddock)
     {
+        if (paddock.ManualColumns is > 0)
+            return ShortcutGrid.FirstFree(paddock, paddock.ManualColumns.Value);
         var count = paddock.Icons.Count;
         return new GridPosition
         {

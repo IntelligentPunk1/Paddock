@@ -12,5 +12,7 @@ public class IconDragData
 {
     public required string SourcePaddockId { get; init; }
 
+    public required string GrabbedPath { get; init; }
+
     public required string[] DesktopPaths { get; init; }
 }

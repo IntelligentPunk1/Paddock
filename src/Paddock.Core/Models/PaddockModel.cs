@@ -15,6 +15,8 @@ public class PaddockModel
     public bool Locked { get; set; }
     public bool IsRolledUp { get; set; }
     public bool ExcludeFromQuickHide { get; set; }
+    // Null for legacy layouts. GridPosition used to assume four columns at every width.
+    public int? ManualColumns { get; set; }
     public SortField SortBy { get; set; } = SortField.Manual;
     public bool SortAscending { get; set; } = true;
 }
