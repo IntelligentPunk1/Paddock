@@ -15,6 +15,9 @@ public partial class GroupPasswordDialog : Window
     private readonly PasswordAction _action;
     private readonly GroupCredential? _previous;
 
+    private int _inputRevision;
+    private Task<bool>? _unlockCheck;
+
     internal GroupPasswordDialog(PaddockViewModel group, PasswordAction action)
     {
         InitializeComponent();
@@ -29,6 +32,8 @@ public partial class GroupPasswordDialog : Window
         if (_previous == null) CurrentPanel.Visibility = Visibility.Collapsed;
         if (action is PasswordAction.Remove or PasswordAction.Unlock)
             NewPanel.Visibility = Visibility.Collapsed;
+        if (action == PasswordAction.Unlock)
+            CurrentSecret.PasswordChanged += UnlockInputChanged;
         Loaded += (_, _) =>
         {
             Activate();
@@ -36,6 +41,9 @@ public partial class GroupPasswordDialog : Window
         };
         Closed += (_, _) =>
         {
+            CurrentSecret.PasswordChanged -= UnlockInputChanged;
+            _inputRevision++;
+            _unlockCheck = null;
             CurrentSecret.Clear();
             NewSecret.Clear();
             Repeated.Clear();
@@ -50,9 +58,55 @@ public partial class GroupPasswordDialog : Window
         field.SelectAll();
     }
 
+    private async void UnlockInputChanged(object sender, RoutedEventArgs e)
+    {
+        var revision = ++_inputRevision;
+        _unlockCheck = null;
+        Problem.Text = "";
+        using (var input = CurrentSecret.SecurePassword)
+            if (input.Length < 4) return;
+
+        // Wait for a typing pause without retaining each intermediate password.
+        await Task.Delay(180);
+        if (revision == _inputRevision && IsVisible && Fields.IsEnabled)
+            await TryUnlockAsync(automatic: true);
+    }
+
+    private async Task TryUnlockAsync(bool automatic)
+    {
+        if (_previous == null) return;
+        if (!automatic) Fields.IsEnabled = Confirm.IsEnabled = false;
+
+        // Enter can reuse the pending check for this exact input.
+        if (_unlockCheck == null)
+        {
+            var current = CurrentSecret.Password;
+            _unlockCheck = Task.Run(() => _previous.Matches(current));
+        }
+        var check = _unlockCheck;
+        var valid = await check;
+        if (check != _unlockCheck || !IsVisible || _previous != _group.Protection) return;
+        if (automatic && !Fields.IsEnabled) return;
+        if (valid)
+        {
+            _group.UnlockVerified();
+            DialogResult = true;
+        }
+        else if (!automatic)
+        {
+            CurrentSecret.Clear();
+            Error("GroupWrong", CurrentSecret);
+        }
+    }
+
     private async void Confirm_Click(object sender, RoutedEventArgs e)
     {
         if (!Confirm.IsEnabled) return;
+        if (_action == PasswordAction.Unlock)
+        {
+            await TryUnlockAsync(automatic: false);
+            return;
+        }
         var setting = _action is PasswordAction.Set or PasswordAction.Change;
         var pin = PinMode.IsChecked == true;
         var secret = NewSecret.Password;
@@ -82,9 +136,7 @@ public partial class GroupPasswordDialog : Window
         var updated = setting ? await Task.Run(() => GroupCredential.Create(secret, pin)) : null;
         // A session lock or Cancel may have closed the dialog during verification.
         if (!IsVisible || _previous != _group.Protection) return;
-        if (_action == PasswordAction.Unlock)
-            _group.UnlockVerified();
-        else if (!_group.UpdateProtection(updated))
+        if (!_group.UpdateProtection(updated))
         {
             Error("GroupSaveError", _previous == null ? NewSecret : CurrentSecret);
             return;

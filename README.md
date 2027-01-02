@@ -13,9 +13,18 @@ Create styled zones on your desktop to group and organize icons. Clean, minimal,
 - Settings → General → Language lets you choose English or Russian. Restart the app to apply the choice.
 - Version 1.0.2 adds manual shortcut ordering and the edition icon. Automatic sorting remains available.
 - Drag a shortcut to any full cell inside its group. Empty spaces stay empty. Drop onto another shortcut to swap positions or drag a selection together. Sorting by name, type, date or size temporarily packs the grid. Choose manual order to restore the saved cells. Dragging while sorted starts a new layout from the visible order.
-- Right-click the title and choose **Set password or PIN**. Use at least four characters or four PIN digits. Double-click the title to unlock or roll up again. The key indicates protection, separate from the position lock. Protected groups never open on hover. Hiding the group, locking Windows and restarting also lock it. Changing or removing protection requires the current secret. This only hides shortcuts in Paddock. Explorer, the files and the standalone recovery command remain accessible.
+- [Protect a group](#protect-a-group) with a PIN or password. The group opens as soon as the entry matches.
 
 See the [changelog](CHANGELOG.md) for version 1.1.0. Release numbers use MAJOR.MINOR.PATCH. Patch IDs are numbered independently.
+
+## Protect a group
+
+1. Right-click the group title and choose **Set password or PIN**. Enter the same value twice and confirm. A PIN accepts only digits 0-9. A password can also include letters and symbols or consist entirely of digits. Both require at least four characters and use the same verification method.
+2. Double-click the title and type your PIN or password. After a short pause, a match opens the group automatically. You can correct a typo in place or press Enter to check immediately.
+3. Double-click the title again to lock the group. Quick Hide, locking Windows and restarting Paddock also lock it. Protected groups never open on hover. A key marks protection. The padlock means the position is fixed.
+4. To change or remove protection, right-click the title, enter the current PIN or password and confirm.
+
+**Where protection ends.** Paddock hides the shortcuts and blocks launching them from the locked group. File Explorer, direct paths and the standalone recovery command still work. Paddock does not encrypt files or change Windows permissions. To keep files out of sight, you can mark the original folder as hidden and turn off **Hidden items** in Explorer. Anyone can turn that view back on. For confidential files, use separate Windows accounts with appropriate folder permissions or encryption.
 
 ## Features
 
