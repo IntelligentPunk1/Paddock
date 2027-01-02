@@ -157,7 +157,9 @@ public class SettingsService
         return new DeferScope(this);
     }
 
-    public void Save()
+    public void Save() => TrySave();
+
+    internal bool TrySave()
     {
         bool wrote;
 
@@ -166,7 +168,7 @@ public class SettingsService
             if (_deferDepth > 0)
             {
                 _saveDeferred = true;
-                return;
+                return false;
             }
 
             wrote = WriteToDisk();
@@ -174,6 +176,7 @@ public class SettingsService
 
         if (wrote)
             Saved?.Invoke();
+        return wrote;
     }
 
     public CorralModel GetActiveCorral()

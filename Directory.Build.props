@@ -7,7 +7,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RootNamespace>Paddock</RootNamespace>
     <!-- Single source for Settings, the EXE and the release workflow. -->
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <FileVersion>$(Version)</FileVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Paddock Contributors;Intelligent Punk</Authors>

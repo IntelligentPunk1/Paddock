@@ -126,6 +126,7 @@ public partial class App : Application, ITrayCommands
 
         Host = new PaddockHost(this);
         Host.Start();
+        SystemEvents.SessionSwitch += OnSessionSwitch;
 
         _gestures = new DesktopGestureService();
         _gestures.DesktopDoubleClicked += () => Dispatcher.BeginInvoke(() => TogglePaddocks());
@@ -409,6 +410,17 @@ public partial class App : Application, ITrayCommands
         _drawController?.SetEnabled(settings.DrawOnDesktop);
     }
 
+    private void OnSessionSwitch(object sender, SessionSwitchEventArgs e)
+    {
+        if (e.Reason != SessionSwitchReason.SessionLock) return;
+        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Send, () =>
+        {
+            foreach (var dialog in Windows.OfType<Views.GroupPasswordDialog>().ToArray())
+                dialog.Close();
+            Host?.LockProtectedGroups();
+        });
+    }
+
     private void TogglePaddocks() => Host?.ToggleQuickHide();
 
     private void RestoreAllIcons()
@@ -432,6 +444,7 @@ public partial class App : Application, ITrayCommands
         if (!confirmed)
             return;
 
+        if (!Host.CanRestoreAll()) return;
         var restored = Host.RestoreAllIconsToDesktop();
         Log.Info($"Restore All: put {restored} icon(s) back on the desktop.");
 
@@ -483,6 +496,7 @@ public partial class App : Application, ITrayCommands
                     return;
 
                 case Views.ExitChoice.RestoreToDesktop:
+                    if (Host?.CanRestoreAll() == false) return;
                     var restored = Host?.RestoreAllIconsToDesktop() ?? 0;
                     Log.Info($"Exit: put {restored} icon(s) back on the desktop first.");
                     break;
@@ -504,6 +518,7 @@ public partial class App : Application, ITrayCommands
 
         PaddockManager?.SaveLayout();
 
+        SystemEvents.SessionSwitch -= OnSessionSwitch;
         SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
         _activateWait?.Unregister(null);
         _activateEvent?.Dispose();

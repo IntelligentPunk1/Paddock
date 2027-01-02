@@ -873,4 +873,55 @@
   <data name="EditionCredits" xml:space="preserve">
     <value>Неофициальный форк · лицензия MIT&#10;Разработчик оригинала: HappyDane&#10;Доработки: Intelligent Punk&#10;Издатель: Intelligent Punk Prod.</value>
   </data>
+  <data name="GroupSet" xml:space="preserve">
+    <value>Задать пароль или PIN</value>
+  </data>
+  <data name="GroupChange" xml:space="preserve">
+    <value>Изменить пароль или PIN</value>
+  </data>
+  <data name="GroupRemove" xml:space="preserve">
+    <value>Снять защиту</value>
+  </data>
+  <data name="GroupUnlock" xml:space="preserve">
+    <value>Разблокировать группу</value>
+  </data>
+  <data name="GroupKey" xml:space="preserve">
+    <value>Группа защищена</value>
+  </data>
+  <data name="GroupPin" xml:space="preserve">
+    <value>Использовать PIN (только цифры)</value>
+  </data>
+  <data name="GroupCurrentPin" xml:space="preserve">
+    <value>Текущий PIN</value>
+  </data>
+  <data name="GroupCurrentPassword" xml:space="preserve">
+    <value>Текущий пароль</value>
+  </data>
+  <data name="GroupNew" xml:space="preserve">
+    <value>Новый пароль или PIN</value>
+  </data>
+  <data name="GroupRepeat" xml:space="preserve">
+    <value>Повторите для подтверждения</value>
+  </data>
+  <data name="GroupWarning" xml:space="preserve">
+    <value>Защита действует только внутри Paddock. Файлы остаются доступны через Проводник.</value>
+  </data>
+  <data name="GroupInvalidPin" xml:space="preserve">
+    <value>Введите минимум 4 цифры (0-9).</value>
+  </data>
+  <data name="GroupInvalidPassword" xml:space="preserve">
+    <value>Введите минимум 4 символа. Пароль не может состоять только из пробелов.</value>
+  </data>
+  <data name="GroupWrong" xml:space="preserve">
+    <value>Неверный пароль или PIN.</value>
+  </data>
+  <data name="GroupMismatch" xml:space="preserve">
+    <value>Введённые значения не совпадают.</value>
+  </data>
+  <data name="GroupSaveError" xml:space="preserve">
+    <value>Не удалось сохранить изменения. Проверьте доступ к settings.json.</value>
+  </data>
+  <data name="UnlockGroupsFirst" xml:space="preserve">
+    <value>Перед возвратом всех ярлыков на рабочий стол разблокируйте защищённые группы.</value>
+  </data>
 </root>

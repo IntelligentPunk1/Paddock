@@ -2,6 +2,10 @@
 
 What changed for people who use Paddock. Newest first.
 
+## 1.1.0 (unreleased)
+
+- **08** - Protect individual groups with a password or PIN. Double-click to unlock. Protection applies only to the Paddock interface.
+
 ## 1.0.2
 
 Includes patches 01-07. This release adds two changes to 1.0.1.

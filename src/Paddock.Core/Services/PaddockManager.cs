@@ -72,6 +72,7 @@ public class PaddockManager
         Height = paddock.Height,
         Style = paddock.Style,
         Icons = [],
+        Protection = paddock.Protection,
         Locked = paddock.Locked,
         IsRolledUp = paddock.IsRolledUp,
         ExcludeFromQuickHide = paddock.ExcludeFromQuickHide,
@@ -595,6 +596,18 @@ public class PaddockManager
     /// paddock's folder). Referenced items do not count: they never left.
     /// </summary>
     public int CountMovedIcons() => GetPaddocks().Sum(p => p.Icons.Count(i => i.Managed));
+
+    public bool SetProtection(PaddockModel group, GroupCredential? credential)
+    {
+        var previous = (group.Protection, group.IsRolledUp);
+        group.Protection = credential;
+        group.IsRolledUp = credential != null;
+        if (_settingsService.TrySave())
+            return true;
+
+        (group.Protection, group.IsRolledUp) = previous;
+        return false;
+    }
 
     public void SaveLayout()
     {

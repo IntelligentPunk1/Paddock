@@ -11,6 +11,7 @@ public class PaddockModel
     public double Height { get; set; } = 250;
     public PaddockStyle Style { get; set; } = new();
     public List<IconEntry> Icons { get; set; } = new();
+    public GroupCredential? Protection { get; set; }
     public bool Locked { get; set; }
     public bool IsRolledUp { get; set; }
     public bool ExcludeFromQuickHide { get; set; }

@@ -202,20 +202,52 @@ public class PaddockViewModel : INotifyPropertyChanged
     public Visibility VerticalResizeVisibility
         => IsLocked || IsRolledUp ? Visibility.Collapsed : Visibility.Visible;
 
-    public bool IsRolledUp
+    // An unlocked session only exists in memory. A protected model stays rolled up on disk.
+    private bool _unlocked;
+    public GroupCredential? Protection => _model.Protection;
+    public bool IsBlocked => Protection != null && !_unlocked;
+    public bool CanAccess => !IsBlocked;
+    public Visibility ProtectedVisibility => Protection == null ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility UnprotectedVisibility => Protection == null ? Visibility.Visible : Visibility.Collapsed;
+    public bool IsRolledUp => Protection != null ? IsBlocked : _model.IsRolledUp;
+
+    internal bool UpdateProtection(GroupCredential? credential)
     {
-        get => _model.IsRolledUp;
-        set
-        {
-            _model.IsRolledUp = value;
-            _isPeeking = false;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(IsPeeking));
-            OnPropertyChanged(nameof(RollUpMenuText));
-            OnPropertyChanged(nameof(VerticalResizeVisibility));
-            ExpansionChanged();
-            _manager.SaveLayout();
-        }
+        if (!_manager.SetProtection(_model, credential))
+            return false;
+        _unlocked = false;
+        OnPropertyChanged(nameof(ProtectedVisibility));
+        OnPropertyChanged(nameof(UnprotectedVisibility));
+        RollChanged();
+        return true;
+    }
+
+    internal void UnlockVerified()
+    {
+        if (!IsBlocked) return;
+        _unlocked = true;
+        RollChanged();
+    }
+
+    internal void Relock()
+    {
+        if (!_unlocked) return;
+        _unlocked = false;
+        RollChanged();
+    }
+
+    private void RollChanged()
+    {
+        _isPeeking = false;
+        if (IsBlocked) ClearSelection();
+        RefreshIcons();
+        OnPropertyChanged(nameof(IsBlocked));
+        OnPropertyChanged(nameof(CanAccess));
+        OnPropertyChanged(nameof(IsRolledUp));
+        OnPropertyChanged(nameof(IsPeeking));
+        OnPropertyChanged(nameof(RollUpMenuText));
+        OnPropertyChanged(nameof(VerticalResizeVisibility));
+        ExpansionChanged();
     }
 
     /// <summary>
@@ -228,7 +260,7 @@ public class PaddockViewModel : INotifyPropertyChanged
         get => _isPeeking;
         set
         {
-            value = value && IsRolledUp;
+            value = value && IsRolledUp && CanAccess;
             if (_isPeeking == value)
                 return;
 
@@ -252,7 +284,7 @@ public class PaddockViewModel : INotifyPropertyChanged
     }
 
     /// <summary>The menu says what will happen, not what the state is.</summary>
-    public string RollUpMenuText => IsRolledUp ? UiText.Get("Expand") : UiText.Get("RollUp");
+    public string RollUpMenuText => IsBlocked ? UiText.Get("GroupUnlock") : IsRolledUp ? UiText.Get("Expand") : UiText.Get("RollUp");
 
     public bool ExcludeFromQuickHide
     {
@@ -671,6 +703,12 @@ public class PaddockViewModel : INotifyPropertyChanged
 
     public void RefreshIcons()
     {
+        if (IsBlocked)
+        {
+            if (Icons.Count != 0) Icons.Clear();
+            return;
+        }
+
         var desired = PaddockManager.GetSortedIcons(_model);
 
         if (MatchesCurrentIcons(desired))
@@ -946,12 +984,20 @@ public class PaddockViewModel : INotifyPropertyChanged
 
     public void ToggleRollUp()
     {
-        IsRolledUp = !IsRolledUp;
+        if (Protection != null)
+        {
+            Relock();
+            return;
+        }
+
+        _model.IsRolledUp = !IsRolledUp;
+        RollChanged();
+        _manager.SaveLayout();
     }
 
     public void Remove()
     {
-        RemoveRequested?.Invoke();
+        if (CanAccess) RemoveRequested?.Invoke();
     }
 
     /// <summary>Briefly outlines the paddock, so the user sees where new items went.</summary>

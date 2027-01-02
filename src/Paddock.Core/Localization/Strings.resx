@@ -873,4 +873,55 @@ What happened is in {0}. Start Paddock again whenever you are ready.</value>
   <data name="EditionCredits" xml:space="preserve">
     <value>Unofficial fork · MIT License&#10;Original developer: HappyDane&#10;Modifications by Intelligent Punk&#10;Publisher: Intelligent Punk Prod.</value>
   </data>
+  <data name="GroupSet" xml:space="preserve">
+    <value>Set password or PIN</value>
+  </data>
+  <data name="GroupChange" xml:space="preserve">
+    <value>Change password or PIN</value>
+  </data>
+  <data name="GroupRemove" xml:space="preserve">
+    <value>Remove protection</value>
+  </data>
+  <data name="GroupUnlock" xml:space="preserve">
+    <value>Unlock group</value>
+  </data>
+  <data name="GroupKey" xml:space="preserve">
+    <value>Protected group</value>
+  </data>
+  <data name="GroupPin" xml:space="preserve">
+    <value>Use a PIN (digits only)</value>
+  </data>
+  <data name="GroupCurrentPin" xml:space="preserve">
+    <value>Current PIN</value>
+  </data>
+  <data name="GroupCurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="GroupNew" xml:space="preserve">
+    <value>New password or PIN</value>
+  </data>
+  <data name="GroupRepeat" xml:space="preserve">
+    <value>Repeat to confirm</value>
+  </data>
+  <data name="GroupWarning" xml:space="preserve">
+    <value>Protects only the group in Paddock. Files remain accessible in Explorer.</value>
+  </data>
+  <data name="GroupInvalidPin" xml:space="preserve">
+    <value>Enter at least 4 digits (0-9).</value>
+  </data>
+  <data name="GroupInvalidPassword" xml:space="preserve">
+    <value>Use at least 4 characters, including a non-space character.</value>
+  </data>
+  <data name="GroupWrong" xml:space="preserve">
+    <value>Incorrect password or PIN.</value>
+  </data>
+  <data name="GroupMismatch" xml:space="preserve">
+    <value>The two entries do not match.</value>
+  </data>
+  <data name="GroupSaveError" xml:space="preserve">
+    <value>Could not save the change. Check access to settings.json.</value>
+  </data>
+  <data name="UnlockGroupsFirst" xml:space="preserve">
+    <value>Unlock protected groups before restoring all items to the desktop.</value>
+  </data>
 </root>

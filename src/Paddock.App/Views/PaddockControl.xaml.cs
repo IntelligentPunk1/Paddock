@@ -125,6 +125,13 @@ public partial class PaddockControl : UserControl
             {
                 switch (args.PropertyName)
                 {
+                    case nameof(PaddockViewModel.IsBlocked):
+                        if (vm.IsBlocked)
+                        {
+                            _pressedIcon = _narrowOnRelease = null;
+                            ReorderMarker.Visibility = Visibility.Collapsed;
+                        }
+                        break;
                     case nameof(PaddockViewModel.IsRenaming):
                         UpdateRenameState(vm.IsRenaming);
                         break;
@@ -157,7 +164,7 @@ public partial class PaddockControl : UserControl
            || (DataContext is PaddockViewModel { IsRenaming: true });
 
     private bool CanPeek
-        => DataContext is PaddockViewModel { IsRolledUp: true }
+        => DataContext is PaddockViewModel { IsRolledUp: true, CanAccess: true }
            && !_peekSuppressed
            && string.Equals(CurrentApp.Settings.Settings.RollUpExpandMode, "hover", StringComparison.OrdinalIgnoreCase);
 
@@ -386,7 +393,10 @@ public partial class PaddockControl : UserControl
     private void ToggleRollUp()
     {
         var wasOpen = ViewModel.IsExpanded;
-        ViewModel.ToggleRollUp();
+        if (ViewModel.IsBlocked)
+            ShowPassword(PasswordAction.Unlock);
+        else
+            ViewModel.ToggleRollUp();
 
         // Rolled up by hand with the pointer on it: stay rolled up.
         if (wasOpen && ViewModel.IsRolledUp)
@@ -507,6 +517,13 @@ public partial class PaddockControl : UserControl
 
     // --- Dropping items in ---
 
+    private void CheckActiveDrag(object sender, QueryContinueDragEventArgs e)
+    {
+        if (!ViewModel.IsBlocked) return;
+        e.Action = DragAction.Cancel;
+        e.Handled = true;
+    }
+
     private void Paddock_DragOver(object sender, DragEventArgs e)
     {
         if (ReadLocalDrag(e.Data) is not null)
@@ -575,12 +592,12 @@ public partial class PaddockControl : UserControl
         DropHighlight.BeginAnimation(OpacityProperty, fade);
     }
 
-    private static bool CanAccept(DragEventArgs e)
-        => e.Data.GetDataPresent(typeof(IconDragData))
-           || e.Data.GetDataPresent(DataFormats.FileDrop);
+    private bool CanAccept(DragEventArgs e)
+        => ViewModel.CanAccess && (e.Data.GetDataPresent(typeof(IconDragData))
+           || e.Data.GetDataPresent(DataFormats.FileDrop));
 
     private IconDragData? ReadLocalDrag(IDataObject data)
-        => data.GetDataPresent(typeof(IconDragData))
+        => ViewModel.CanAccess && data.GetDataPresent(typeof(IconDragData))
             && data.GetData(typeof(IconDragData)) is IconDragData icons
             && icons.SourcePaddockId == ViewModel.Id ? icons : null;
 
@@ -639,7 +656,7 @@ public partial class PaddockControl : UserControl
         // source (Explorer, for a desktop icon) is blocked until this handler
         // returns, and moving files — perhaps after a permission prompt — is
         // better done once it has been let go.
-        var request = ViewModel.ReadDrop(e.Data);
+        var request = ViewModel.CanAccess ? ViewModel.ReadDrop(e.Data) : null;
 
         // We move the files ourselves, so tell the drag source there is nothing
         // left for it to do. Reporting Move here would invite Explorer to
@@ -652,6 +669,8 @@ public partial class PaddockControl : UserControl
 
         Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
         {
+            if (ViewModel.IsBlocked || (request.Icons is { } drag &&
+                CurrentApp.Host?.FindWindow(drag.SourcePaddockId)?.ViewModel.IsBlocked == true)) return;
             var sourcePaddockId = ViewModel.ApplyDrop(request);
 
             if (sourcePaddockId is not null)
@@ -672,6 +691,7 @@ public partial class PaddockControl : UserControl
 
     private void Icon_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
+        if (ViewModel.IsBlocked) return;
         if (sender is not FrameworkElement { DataContext: IconViewModel icon } element)
             return;
 
@@ -719,6 +739,7 @@ public partial class PaddockControl : UserControl
 
     private void Icon_MouseMove(object sender, MouseEventArgs e)
     {
+        if (ViewModel.IsBlocked) return;
         if (e.LeftButton != MouseButtonState.Pressed)
         {
             _iconDragStarted = false;
@@ -807,6 +828,7 @@ public partial class PaddockControl : UserControl
 
     private void Icon_RightClick(object sender, MouseButtonEventArgs e)
     {
+        if (ViewModel.IsBlocked) return;
         if (sender is not FrameworkElement { DataContext: IconViewModel icon } element)
             return;
 
@@ -916,11 +938,24 @@ public partial class PaddockControl : UserControl
 
     private void LaunchSelection()
     {
+        if (ViewModel.IsBlocked) return;
         foreach (var icon in ViewModel.SelectedIcons.Take(MaxLaunchAtOnce))
             icon.Launch();
     }
 
     // --- Context menu ---
+
+    private void Password_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { Tag: string tag } && Enum.TryParse<PasswordAction>(tag, out var action))
+            ShowPassword(action);
+    }
+
+    private void ShowPassword(PasswordAction action)
+    {
+        if (ContextMenu != null) ContextMenu.IsOpen = false;
+        new GroupPasswordDialog(ViewModel, action).ShowDialog();
+    }
 
     private void ContextMenu_Rename(object sender, RoutedEventArgs e)
     {

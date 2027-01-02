@@ -5,6 +5,7 @@
              xmlns:views="clr-namespace:Paddock.App.Views"
              AllowDrop="True"
              Drop="Paddock_Drop"
+             QueryContinueDrag="CheckActiveDrag"
              DragOver="Paddock_DragOver"
              DragEnter="Paddock_DragEnter"
              DragLeave="Paddock_DragLeave"
@@ -77,7 +78,7 @@
             <MenuItem Header="{loc:Text Rename}" InputGestureText="F2" Click="ContextMenu_Rename" />
             <MenuItem Header="{loc:Text Appearance2}" Click="ContextMenu_Appearance" />
             <Separator />
-            <MenuItem Header="{loc:Text SortBy}">
+            <MenuItem IsEnabled="{Binding CanAccess}" Header="{loc:Text SortBy}">
                 <MenuItem Header="{loc:Text ManualOrder}" IsCheckable="True"
                           IsChecked="{Binding IsManualOrder, Mode=OneWay}"
                           Click="Sort_Manual" />
@@ -99,7 +100,7 @@
                           IsChecked="{Binding SortAscending, Mode=OneWay}"
                           Click="Sort_ToggleDirection" />
             </MenuItem>
-            <MenuItem Header="{loc:Text FillFromDesktop}">
+            <MenuItem IsEnabled="{Binding CanAccess}" Header="{loc:Text FillFromDesktop}">
                 <MenuItem Header="{loc:Text AllItems}" Tag="All" Click="ContextMenu_FillFromDesktop" />
                 <Separator />
                 <MenuItem Header="{loc:Text Shortcuts}" Tag="Shortcuts" Click="ContextMenu_FillFromDesktop" />
@@ -118,13 +119,19 @@
             <MenuItem Header="{Binding RollUpMenuText}"
                       ToolTip="{loc:Text DoubleClickingTheTitleDoesTheSame}"
                       Click="ContextMenu_ToggleRollUp" />
+            <MenuItem Header="{loc:Text GroupSet}" Visibility="{Binding UnprotectedVisibility}"
+                      Click="Password_Click" Tag="Set" />
+            <MenuItem Header="{loc:Text GroupChange}" Visibility="{Binding ProtectedVisibility}"
+                      Click="Password_Click" Tag="Change" />
+            <MenuItem Header="{loc:Text GroupRemove}" Visibility="{Binding ProtectedVisibility}"
+                      Click="Password_Click" Tag="Remove" />
             <MenuItem Header="{loc:Text LockPositionAndSize}" IsCheckable="True"
                       IsChecked="{Binding IsLocked}" />
             <MenuItem Header="{loc:Text KeepVisibleWhenHiding}" IsCheckable="True"
                       IsChecked="{Binding ExcludeFromQuickHide}"
                       ToolTip="{loc:Text StaysOnScreenWhenYouHideYour}" />
             <Separator />
-            <MenuItem Header="{loc:Text ClosePaddock}"
+            <MenuItem IsEnabled="{Binding CanAccess}" Header="{loc:Text ClosePaddock}"
                       ToolTip="{loc:Text ItsIconsGoBackToTheDesktop}"
                       Click="ContextMenu_Remove" />
         </ContextMenu>
@@ -269,6 +276,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <!-- Title text (visibility controlled by mode) -->
@@ -284,9 +292,15 @@
                                TextTrimming="CharacterEllipsis"
                                Visibility="Visible" />
 
+                    <Path Grid.Column="1" Width="16" Height="16" Margin="0,0,10,0"
+                          Stroke="{Binding LabelBrush}" StrokeThickness="1.6" StrokeLineJoin="Round"
+                          VerticalAlignment="Center" Visibility="{Binding ProtectedVisibility}"
+                          ToolTip="{loc:Text GroupKey}"
+                          Data="M8,6 A3.6,3.6 0 1 1 8,5.99 M7,8 L14,15 M11,12 L13,10 M13,14 L15,12" />
+
                     <!-- Padlock: why this paddock will not move or resize. Shown with the hover chrome. -->
                     <Path x:Name="LockGlyph"
-                          Grid.Column="1"
+                          Grid.Column="2"
                           Opacity="0"
                           Width="9" Height="11"
                           Margin="0,0,13,0"
@@ -299,7 +313,7 @@
 
                     <!-- Inline rename textbox (shown during rename) -->
                     <TextBox x:Name="RenameBox"
-                             Grid.ColumnSpan="2"
+                             Grid.ColumnSpan="3"
                              Style="{StaticResource RenameBox}"
                              Text="{Binding RenameText, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.Name="{loc:Text PaddockName}"

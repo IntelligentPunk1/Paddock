@@ -352,6 +352,19 @@ internal sealed class PaddockHost : IDisposable
 
     // --- Visibility ---
 
+    internal void LockProtectedGroups()
+    {
+        foreach (var window in _windows)
+            window.ViewModel.Relock();
+    }
+
+    internal bool CanRestoreAll()
+    {
+        if (!_windows.Any(w => w.ViewModel.IsBlocked)) return true;
+        MessageDialog.Inform(UiText.Get("UnlockGroupsFirst"));
+        return false;
+    }
+
     internal void ToggleQuickHide() => SetPaddocksVisible(_paddocksHidden);
 
     internal void SetPaddocksVisible(bool visible)
@@ -371,6 +384,7 @@ internal sealed class PaddockHost : IDisposable
             }
             else
             {
+                window.ViewModel.Relock();
                 window.Hide();
             }
         }

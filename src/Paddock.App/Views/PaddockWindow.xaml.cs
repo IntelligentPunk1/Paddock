@@ -40,6 +40,10 @@ public partial class PaddockWindow : Window
 
         // As on the desktop: a selection belongs to the paddock being worked
         // in, and goes when the user turns to something else.
+        StateChanged += (_, _) =>
+        {
+            if (WindowState == WindowState.Minimized) _viewModel.Relock();
+        };
         Deactivated += (_, _) => _viewModel.ClearSelection();
     }
 
