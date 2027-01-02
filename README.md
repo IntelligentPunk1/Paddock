@@ -20,7 +20,7 @@ See the [changelog](CHANGELOG.md) for version 1.1.0. Release numbers use MAJOR.M
 ## Protect a group
 
 1. Right-click the group title and choose **Set password or PIN**. Enter the same value twice and confirm. A PIN accepts only digits 0-9. A password can also include letters and symbols or consist entirely of digits. Both require at least four characters and use the same verification method.
-2. Double-click the title and type your PIN or password. After a short pause, a match opens the group automatically. You can correct a typo in place or press Enter to check immediately.
+2. Double-click the title and type your PIN or password. A match opens the group automatically. After the first successful PIN entry, Paddock remembers its length in memory and starts checking without a typing pause. You can correct a typo in place or press Enter to check immediately.
 3. Double-click the title again to lock the group. Quick Hide, locking Windows and restarting Paddock also lock it. Protected groups never open on hover. A key marks protection. The padlock means the position is fixed.
 4. To change or remove protection, right-click the title, enter the current PIN or password and confirm.
 

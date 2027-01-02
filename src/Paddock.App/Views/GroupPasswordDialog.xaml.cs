@@ -63,11 +63,20 @@ public partial class GroupPasswordDialog : Window
         var revision = ++_inputRevision;
         _unlockCheck = null;
         Problem.Text = "";
+        int length;
         using (var input = CurrentSecret.SecurePassword)
-            if (input.Length < 4) return;
+            length = input.Length;
+        if (length < 4) return;
 
-        // Wait for a typing pause without retaining each intermediate password.
-        await Task.Delay(180);
+        // Skip the typing pause only at the verified PIN length. Always check the full hash.
+        if (_group.KnownPinLength is int expected)
+        {
+            if (length != expected) return;
+        }
+        else
+        {
+            await Task.Delay(180);
+        }
         if (revision == _inputRevision && IsVisible && Fields.IsEnabled)
             await TryUnlockAsync(automatic: true);
     }
@@ -89,7 +98,8 @@ public partial class GroupPasswordDialog : Window
         if (automatic && !Fields.IsEnabled) return;
         if (valid)
         {
-            _group.UnlockVerified();
+            using var input = CurrentSecret.SecurePassword;
+            _group.UnlockVerified(input.Length);
             DialogResult = true;
         }
         else if (!automatic)

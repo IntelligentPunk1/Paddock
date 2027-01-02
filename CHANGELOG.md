@@ -7,6 +7,7 @@ What changed for people who use Paddock. Newest first.
 - **08** - Protect individual groups with a password or PIN. Double-click to unlock. Protection applies only to the Paddock interface.
 - **09** - Place shortcuts in individual cells, leave gaps, swap occupied cells and restore the saved grid after automatic sorting.
 - **10** - Unlock a group automatically after typing the correct PIN or password. Enter still works. Changing or removing protection still requires confirmation.
+- **11** - Start verifying repeated PIN entries immediately at the known length. Each unlock still verifies the full PIN.
 
 ## 1.0.2
 

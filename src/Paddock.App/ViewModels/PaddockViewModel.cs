@@ -204,6 +204,11 @@ public class PaddockViewModel : INotifyPropertyChanged
 
     // An unlocked session only exists in memory. A protected model stays rolled up on disk.
     private bool _unlocked;
+
+    // Remember only the length of a verified PIN for this credential in this session.
+    private GroupCredential? _verifiedPin;
+    private int _pinLength;
+    internal int? KnownPinLength => _verifiedPin != null && _verifiedPin == Protection ? _pinLength : null;
     public GroupCredential? Protection => _model.Protection;
     public bool IsBlocked => Protection != null && !_unlocked;
     public bool CanAccess => !IsBlocked;
@@ -216,15 +221,19 @@ public class PaddockViewModel : INotifyPropertyChanged
         if (!_manager.SetProtection(_model, credential))
             return false;
         _unlocked = false;
+        _verifiedPin = null;
+        _pinLength = 0;
         OnPropertyChanged(nameof(ProtectedVisibility));
         OnPropertyChanged(nameof(UnprotectedVisibility));
         RollChanged();
         return true;
     }
 
-    internal void UnlockVerified()
+    internal void UnlockVerified(int inputLength)
     {
         if (!IsBlocked) return;
+        _verifiedPin = Protection?.IsPin == true ? Protection : null;
+        _pinLength = _verifiedPin != null ? inputLength : 0;
         _unlocked = true;
         RollChanged();
     }
