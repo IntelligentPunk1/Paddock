@@ -162,7 +162,7 @@ The original artwork for this edition is [Paddock-Punk-Edition.svg](assets/Paddo
 
 ### Releasing
 
-Add a section for the version to [CHANGELOG.md](CHANGELOG.md), then open **Actions → release → Run workflow** and enter the version, for example `1.0.2`. Select the source ref for that package and confirm it contains the intended numbered patches. The workflow verifies the EXE metadata and embedded license, runs the unit and desktop smoke tests, and creates a draft with the EXE and LICENSE together in a ZIP. Review the draft and its SHA-256 before publishing.
+Add a section for the version to [CHANGELOG.md](CHANGELOG.md), then open **Actions → release → Run workflow** and enter the version, for example `1.1.0`. Select the source ref for that package and confirm it contains the intended numbered patches. The workflow verifies the EXE metadata and embedded license, runs the unit and desktop smoke tests, and creates a draft with the EXE and LICENSE together in a ZIP. Review the draft and its SHA-256 before publishing.
 
 ---
 
@@ -230,7 +230,7 @@ if you ever need to see what the app thought it was doing. Settings include:
 
 ## Roadmap
 
-Group password protection is planned for **1.1.0**. The long-term goal is **Paddock Punk Edition 2.0.0**. The original project's plans are available in the [upstream roadmap](https://github.com/HappyDane/Paddock/blob/v1.0.1/ROADMAP.md).
+Version [1.1.0](https://github.com/IntelligentPunk1/Paddock/releases/tag/v1.1.0) adds group protection and free placement of shortcuts on a grid. The long-term goal is **Paddock Punk Edition 2.0.0**. The original project's plans are available in the [upstream roadmap](https://github.com/HappyDane/Paddock/blob/v1.0.1/ROADMAP.md).
 
 ---
 
